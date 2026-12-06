@@ -4,6 +4,8 @@ import type { ImageMetadata } from 'astro';
 import corniche from '../assets/photos/corniche.jpg';
 import saadZaghloul from '../assets/photos/saad-zaghloul-square.jpg';
 import sportingClub from '../assets/photos/sporting-club.jpg';
+import sidiGaber from '../assets/photos/sidi-gaber-station.jpg';
+import smouha from '../assets/photos/smouha.jpg';
 
 export interface Photo {
   file: ImageMetadata;
@@ -33,15 +35,31 @@ export const PHOTOS = {
     author: 'Abdelrhman 1990', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     source: 'https://commons.wikimedia.org/wiki/File:Alexandria_Sporting_Club.jpg',
   },
+  sidiGaber: {
+    file: sidiGaber,
+    alt: { en: 'The modern concourse of Sidi Gaber railway station in Alexandria', ar: 'صالة محطة قطر سيدي جابر في إسكندرية' },
+    author: 'Mohammed Mahdy', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:%D9%85%D8%AD%D8%B7%D8%A9_%D9%82%D8%B7%D8%A7%D8%B1_%D8%B3%D9%8A%D8%AF%D9%8A_%D8%AC%D8%A7%D8%A8%D8%B1_%D8%A7%D9%84%D8%A7%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9.jpg',
+  },
+  smouha: {
+    file: smouha,
+    alt: { en: 'Modern residential and office buildings along a palm-lined street in Smouha', ar: 'عماير سكنية ومكاتب حديثة على شارع فيه نخل في سموحة' },
+    author: 'Abdelrhman 1990', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Smouha.jpg',
+  },
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof PHOTOS;
 
 // Which photo leads each district page and guide (by guide `key`).
 export const AREA_PHOTOS: Partial<Record<string, PhotoKey>> = {
+  'smouha': 'smouha',
+  'sidi-gaber': 'sidiGaber',
   'downtown-raml': 'saadZaghloul',
   'sporting-ibrahimiya': 'sportingClub',
 };
 export const GUIDE_PHOTOS: Partial<Record<string, PhotoKey>> = {
+  foreign: 'sidiGaber',
+  compare: 'smouha',
   districts: 'corniche',
 };
