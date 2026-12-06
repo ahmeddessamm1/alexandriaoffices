@@ -6,6 +6,7 @@ import saadZaghloul from '../assets/photos/saad-zaghloul-square.jpg';
 import sportingClub from '../assets/photos/sporting-club.jpg';
 import sidiGaber from '../assets/photos/sidi-gaber-station.jpg';
 import smouha from '../assets/photos/smouha.jpg';
+import sanStefano from '../assets/photos/san-stefano.jpg';
 
 export interface Photo {
   file: ImageMetadata;
@@ -47,18 +48,27 @@ export const PHOTOS = {
     author: 'Abdelrhman 1990', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     source: 'https://commons.wikimedia.org/wiki/File:Smouha.jpg',
   },
+  sanStefano: {
+    file: sanStefano,
+    alt: { en: 'The San Stefano Grand Plaza towers on the Alexandria seafront', ar: 'أبراج سان ستيفانو جراند بلازا على بحر إسكندرية' },
+    author: 'Sowr', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+    source: 'https://commons.wikimedia.org/wiki/File:San_Stefano_Grand_Plaza,_Alexandria,_Egypt.jpg',
+  },
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof PHOTOS;
 
 // Which photo leads each district page and guide (by guide `key`).
 export const AREA_PHOTOS: Partial<Record<string, PhotoKey>> = {
+  'seafront-east': 'sanStefano',
   'smouha': 'smouha',
   'sidi-gaber': 'sidiGaber',
   'downtown-raml': 'saadZaghloul',
   'sporting-ibrahimiya': 'sportingClub',
 };
 export const GUIDE_PHOTOS: Partial<Record<string, PhotoKey>> = {
+  'lease': 'saadZaghloul',
+  'venues': 'sanStefano',
   foreign: 'sidiGaber',
   compare: 'smouha',
   districts: 'corniche',
