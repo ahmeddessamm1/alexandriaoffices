@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import GuideCard from '../../components/GuideCard.astro';
 import { getGuides } from '../../lib/guides';
+import { DISTRICTS } from '../../data/districts';
 import { SITE, LANGS, type Lang } from '../../site.config';
 import { t } from '../../i18n/ui';
 
@@ -63,9 +64,7 @@ const copy = {
   },
 }[lang];
 
-const areas = lang === 'ar'
-  ? ['سموحة', 'سبورتنج', 'سيدي جابر', 'محطة الرمل ووسط البلد', 'الإبراهيمية', 'العامرية والمنطقة الحرة', 'برج العرب الجديدة']
-  : ['Smouha', 'Sporting', 'Sidi Gaber', 'Raml Station & Downtown', 'Ibrahimiya', 'Amreya & the Free Zone', 'New Borg El Arab'];
+const areas = [...DISTRICTS].sort((a, b) => a.order - b.order);
 
 const icons = [
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
@@ -75,7 +74,6 @@ const icons = [
 ];
 
 const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: s.siteName, url: `${SITE.url}/${lang}/`, inLanguage: lang, description: copy.desc };
-const districtsGuide = byKey('districts');
 ---
 <Base lang={lang} title={copy.title} description={copy.desc} alternates={{ en: '/en/', ar: '/ar/' }} jsonLd={jsonLd}>
   <section class="hero">
@@ -126,9 +124,7 @@ const districtsGuide = byKey('districts');
     <div class="container">
       <h2 style="margin-top:0;">{copy.areasTitle}</h2>
       <div style="display:flex; flex-wrap:wrap; gap:.5rem;">
-        {areas.map((a) => districtsGuide
-          ? <a class="btn btn-ghost" style="padding:.5rem 1rem; font-weight:500;" href={href('districts')}>{a}</a>
-          : <span class="btn btn-ghost">{a}</span>)}
+        {areas.map((a) => <a class="btn btn-ghost" style="padding:.5rem 1rem; font-weight:500;" href={`/${lang}/districts/${a.slug}/`}>{a[lang].name}</a>)}
       </div>
     </div>
   </section>

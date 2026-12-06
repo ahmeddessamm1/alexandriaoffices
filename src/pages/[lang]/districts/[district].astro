@@ -1,0 +1,67 @@
+---
+import Base from '../../../layouts/Base.astro';
+import GuideCard from '../../../components/GuideCard.astro';
+import { DISTRICTS, type District } from '../../../data/districts';
+import { getGuides } from '../../../lib/guides';
+import { LANGS, SITE, type Lang } from '../../../site.config';
+import { t } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => DISTRICTS.map((district) => ({ params: { lang, district: district.slug }, props: { district } })));
+}
+const lang = Astro.params.lang as Lang;
+const { district } = Astro.props as { district: District };
+const d = district[lang];
+const s = t(lang);
+const L = lang === 'ar'
+  ? { title: `مكاتب في ${d.name}، إسكندرية`, profile: 'المنطقة', bestFor: 'تنفع لـ', considerations: 'خد بالك من', types: 'أنواع المكاتب', access: 'المواصلات والوصول', tip: 'نصيحة', other: 'مناطق تانية', guides: 'أدلة تفيدك', disclaimer: 'معلومات عامة للمقارنة. اتأكد من الترخيص واستخدام الوحدة المسموح بيه قبل ما تمضي أي عقد.' }
+  : { title: `Offices in ${d.name}, Alexandria`, profile: 'The district', bestFor: 'Best for', considerations: 'Things to check', types: 'Typical office types', access: 'Access & transport', tip: 'Tip', other: 'Other districts', guides: 'Useful guides', disclaimer: 'General information for comparison. Confirm licensing and permitted use of a unit before you sign anything.' };
+const guides = (await getGuides(lang)).filter((g) => ['compare', 'lease', 'register', 'districts', 'unit-types'].includes(g.data.key)).slice(0, 3);
+const others = DISTRICTS.filter((x) => x.slug !== district.slug).sort((a, b) => a.order - b.order);
+const url = `${SITE.url}/${lang}/districts/${district.slug}/`;
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: L.title, description: d.summary, inLanguage: lang, mainEntityOfPage: url, about: { '@type': 'Place', name: d.name, containedInPlace: { '@type': 'City', name: lang === 'ar' ? 'الإسكندرية' : 'Alexandria' } }, publisher: { '@type': 'Organization', name: s.siteName, url: SITE.url } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: s.breadcrumbHome, item: `${SITE.url}/${lang}/` },
+    { '@type': 'ListItem', position: 2, name: s.nav.districts, item: `${SITE.url}/${lang}/districts/` },
+    { '@type': 'ListItem', position: 3, name: d.name, item: url },
+  ] },
+];
+---
+<Base lang={lang} title={L.title} description={d.summary} alternates={{ en: `/en/districts/${district.slug}/`, ar: `/ar/districts/${district.slug}/` }} jsonLd={jsonLd} ogType="article">
+  <div class="container" style="padding-block:2.5rem 1rem;">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href={`/${lang}/`}>{s.breadcrumbHome}</a></li>
+        <li><a href={`/${lang}/districts/`}>{s.nav.districts}</a></li>
+        <li aria-current="page">{d.name}</li>
+      </ol>
+    </nav>
+    <h1>{L.title}</h1>
+    <p class="article-desc">{d.intro}</p>
+  </div>
+  <div class="container prose" style="padding-bottom:2rem;">
+    <h2>{L.profile}</h2>
+    <p>{d.profile}</p>
+    <div class="grid" style="margin:1.5rem 0;">
+      <div class="card"><h3>{L.bestFor}</h3><ul style="margin:0; padding-inline-start:1.2rem;">{d.bestFor.map((x) => <li>{x}</li>)}</ul></div>
+      <div class="card"><h3>{L.considerations}</h3><ul style="margin:0; padding-inline-start:1.2rem;">{d.considerations.map((x) => <li>{x}</li>)}</ul></div>
+    </div>
+    <h2>{L.types}</h2>
+    <p>{d.officeTypes}</p>
+    <h2>{L.access}</h2>
+    <p>{d.access}</p>
+    <blockquote><p><strong>{L.tip}:</strong> {d.tip}</p></blockquote>
+    <p style="color:var(--ink-soft); font-size:.9rem;">{L.disclaimer}</p>
+  </div>
+  <section class="section" style="padding-top:1rem;">
+    <div class="container">
+      <h2 style="margin-top:0;">{L.guides}</h2>
+      <div class="grid">{guides.map((g) => <GuideCard guide={g} />)}</div>
+      <h2>{L.other}</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:.5rem;">
+        {others.map((o) => <a class="btn btn-ghost" style="padding:.5rem 1rem; font-weight:500;" href={`/${lang}/districts/${o.slug}/`}>{o[lang].name}</a>)}
+      </div>
+    </div>
+  </section>
+</Base>

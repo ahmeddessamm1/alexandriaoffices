@@ -1,0 +1,34 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { DISTRICTS } from '../../../data/districts';
+import { LANGS, SITE, type Lang } from '../../../site.config';
+import { t } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const c = lang === 'ar'
+  ? { title: 'مناطق البيزنس في إسكندرية: دليل كل منطقة', desc: 'دليل كل منطقة بيزنس في إسكندرية: أنواع المكاتب، تنفع لمين، تاخد بالك من إيه، والمواصلات.', h1: 'مناطق البيزنس', lead: 'من أبراج سموحة لمصانع برج العرب — اختار المنطقة اللي تناسب شغلك وعملاءك وموظفينك.' }
+  : { title: 'Business Districts in Alexandria: District-by-District Guide', desc: 'A guide to every business district in Alexandria: office types, who each area suits, what to check and how to get there.', h1: 'Business districts', lead: 'From the towers of Smouha to the factories of Borg El Arab — pick the district that fits your business, clients and staff.' };
+const list = [...DISTRICTS].sort((a, b) => a.order - b.order);
+const jsonLd = { '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, itemListElement: list.map((d, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/${lang}/districts/${d.slug}/`, name: d[lang].name })) };
+---
+<Base lang={lang} title={c.title} description={c.desc} alternates={{ en: '/en/districts/', ar: '/ar/districts/' }} jsonLd={jsonLd}>
+  <section class="section">
+    <div class="container">
+      <h1>{c.h1}</h1>
+      <p class="article-desc">{c.lead}</p>
+      <div class="grid" style="margin-top:2rem;">
+        {list.map((d) => (
+          <article class="card">
+            <span class="tag">{s.nav.districts}</span>
+            <h3><a href={`/${lang}/districts/${d.slug}/`}>{d[lang].name}</a></h3>
+            <p>{d[lang].summary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

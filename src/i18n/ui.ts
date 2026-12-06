@@ -4,7 +4,7 @@ export const ui = {
   en: {
     siteName: 'Alexandria Offices',
     tagline: 'The guide to setting up an office in Alexandria, Egypt',
-    nav: { home: 'Home', guides: 'Guides', contact: 'Contact', about: 'About' },
+    nav: { home: 'Home', guides: 'Guides', districts: 'Districts', glossary: 'Glossary', contact: 'Contact', about: 'About' },
     switchLang: 'العربية',
     readGuide: 'Read guide',
     allGuides: 'All guides',
@@ -23,7 +23,7 @@ export const ui = {
   ar: {
     siteName: 'مكاتب إسكندرية',
     tagline: 'دليلك لتجهيز مكتب في إسكندرية',
-    nav: { home: 'الرئيسية', guides: 'الأدلة', contact: 'تواصل معانا', about: 'عن الموقع' },
+    nav: { home: 'الرئيسية', guides: 'الأدلة', districts: 'المناطق', glossary: 'القاموس', contact: 'تواصل معانا', about: 'عن الموقع' },
     switchLang: 'English',
     readGuide: 'اقرا الدليل',
     allGuides: 'كل الأدلة',
