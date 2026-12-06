@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+---
+<Base
+  lang="en"
+  title="Alexandria Offices — مكاتب إسكندرية"
+  description="The independent bilingual guide to offices, serviced offices, virtual offices and setting up a business in Alexandria, Egypt. دليلك لتجهيز مكتب في إسكندرية."
+  alternates={{ en: '/en/', ar: '/ar/' }}
+  jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Alexandria Offices', alternateName: 'مكاتب إسكندرية', url: SITE.url + '/', inLanguage: ['en', 'ar'] }}
+>
+  <section class="hero">
+    <div class="container" style="text-align:center; display:grid; justify-items:center;">
+      <span class="eyebrow">Alexandria, Egypt · إسكندرية</span>
+      <h1>Set up your office in Alexandria<br /><span lang="ar" dir="rtl">جهّز مكتبك في إسكندرية</span></h1>
+      <p class="lead" style="margin-inline:auto;">Choose your language · اختار اللغة</p>
+      <div class="btn-row" style="justify-content:center;">
+        <a class="btn btn-primary" href="/en/" hreflang="en">English</a>
+        <a class="btn btn-primary" href="/ar/" hreflang="ar" lang="ar">العربية</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, SITE, type Lang } from '../../site.config';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const en = lang === 'en';
+const title = en ? 'About Alexandria Offices' : 'عن مكاتب إسكندرية';
+const desc = en
+  ? 'Who we are and how we research and fact-check our guides to offices and company setup in Alexandria, Egypt.'
+  : 'إحنا مين، وإزاي بنبحث ونراجع أدلتنا عن المكاتب وتأسيس الشركات في إسكندرية.';
+---
+<Base lang={lang} title={title} description={desc} alternates={{ en: '/en/about/', ar: '/ar/about/' }}>
+  <section class="section">
+    <div class="container prose">
+      <h1>{title}</h1>
+      {en ? (
+        <>
+          <p class="article-desc">Alexandria Offices is an independent guide for anyone setting up a workplace in Alexandria, Egypt — founders registering a company, growing businesses looking for space, foreign companies entering the market and professionals opening a practice.</p>
+          <h2>Independent</h2>
+          <p>We are not a broker and we are not owned by any landlord or office operator. If we ever feature or are sponsored by a business, it will be clearly labeled, and it will never change what our guides say.</p>
+          <h2 id="editorial">How we check facts</h2>
+          <ul>
+            <li>Every legal, financial or procedural claim links to a source listed at the end of the guide.</li>
+            <li>We rank sources: official government sources first (such as GAFI and the Official Gazette), then established law firms and reputable news outlets. Marketing pages from service providers are avoided where possible, and flagged when used.</li>
+            <li>When sources disagree — on fees, timelines or requirements — we say so and show the range.</li>
+            <li>Every guide shows the date it was last checked.</li>
+          </ul>
+          <h2>Not legal advice</h2>
+          <p>Our guides are general information to help you understand your options and ask the right questions. They are not legal, tax or financial advice. Before you sign a lease or register a company, confirm the details with the relevant authority or a licensed lawyer or accountant in Egypt.</p>
+          <h2>Corrections</h2>
+          <p>Found something out of date? Email <a href={`mailto:${SITE.CONTACT_EMAIL}`}>{SITE.CONTACT_EMAIL}</a> and we'll check and correct it.</p>
+        </>
+      ) : (
+        <>
+          <p class="article-desc">مكاتب إسكندرية دليل مستقل لأي حد بيجهّز مكان شغل في إسكندرية — أصحاب شركات بيسجلوا شركتهم، بيزنس بيكبر ومحتاج مساحة، شركات أجنبية داخلة السوق، ومهنيين بيفتحوا مكتب أو عيادة.</p>
+          <h2>مستقلين</h2>
+          <p>إحنا مش سماسرة ومش تابعين لأي مالك أو شركة مكاتب. لو في يوم عرضنا بيزنس مميز أو مموّل، هيكون مكتوب عليه بوضوح، وعمره ما هيغيّر اللي الأدلة بتقوله.</p>
+          <h2 id="editorial">إزاي بنراجع المعلومات</h2>
+          <ul>
+            <li>كل معلومة قانونية أو مالية أو إجرائية عليها مصدر في آخر الدليل.</li>
+            <li>بنرتّب المصادر: الرسمية الأول (زي هيئة الاستثمار GAFI والجريدة الرسمية)، وبعدها مكاتب المحاماة المعروفة والمواقع الإخبارية الموثوقة. صفحات التسويق بتاعة الشركات بنتجنبها على قد ما نقدر، ولو استخدمناها بنقول.</li>
+            <li>لو المصادر مختلفة — في الرسوم أو المدة أو الشروط — بنقول وبنوضح المدى.</li>
+            <li>كل دليل مكتوب عليه تاريخ آخر مراجعة.</li>
+          </ul>
+          <h2>مش استشارة قانونية</h2>
+          <p>أدلتنا معلومات عامة تساعدك تفهم اختياراتك وتسأل الأسئلة الصح. مش استشارة قانونية أو ضريبية أو مالية. قبل ما تمضي عقد إيجار أو تسجّل شركة، اتأكد من التفاصيل من الجهة المختصة أو من محامي أو محاسب مرخّص في مصر.</p>
+          <h2>تصحيحات</h2>
+          <p>لقيت معلومة قديمة؟ ابعت على <a href={`mailto:${SITE.CONTACT_EMAIL}`}>{SITE.CONTACT_EMAIL}</a> وهنراجعها ونصلحها.</p>
+        </>
+      )}
+    </div>
+  </section>
+</Base>

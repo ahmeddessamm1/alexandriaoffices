@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, SITE, type Lang } from '../../site.config';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const en = lang === 'en';
+const c = en
+  ? {
+      title: 'Contact Alexandria Offices', desc: 'Questions, corrections or suggestions for our guides to offices and company setup in Alexandria, Egypt.',
+      lead: 'Have a question about our guides, spotted something out of date, or want to suggest a topic? Send us a message.',
+      topic: 'Topic', topics: ['Question about a guide', 'Correction', 'Suggest a topic', 'Other'],
+      name: 'Your name', email: 'Your email', msg: 'Message', send: 'Send message', fallback: 'Email us at',
+      note: 'We are an information site, not a broker or law firm — we can’t give legal advice on individual cases.',
+    }
+  : {
+      title: 'تواصل مع مكاتب إسكندرية', desc: 'أسئلة أو تصحيحات أو اقتراحات لأدلتنا عن المكاتب وتأسيس الشركات في إسكندرية.',
+      lead: 'عندك سؤال عن الأدلة، أو لقيت معلومة قديمة، أو عايز تقترح موضوع؟ ابعتلنا.',
+      topic: 'الموضوع', topics: ['سؤال عن دليل', 'تصحيح', 'اقتراح موضوع', 'حاجة تانية'],
+      name: 'اسمك', email: 'إيميلك', msg: 'الرسالة', send: 'ابعت', fallback: 'ابعتلنا على',
+      note: 'إحنا موقع معلومات، مش سمسار ولا مكتب محاماة — مش بنقدر نقدم استشارة قانونية لحالات فردية.',
+    };
+const hasForm = Boolean(SITE.FORM_ACCESS_KEY);
+---
+<Base lang={lang} title={c.title} description={c.desc} alternates={{ en: '/en/contact/', ar: '/ar/contact/' }}>
+  <section class="section">
+    <div class="container">
+      <h1>{c.title}</h1>
+      <p class="article-desc">{c.lead}</p>
+      <p style="color:var(--ink-soft); font-size:.95rem;">{c.note}</p>
+      {hasForm ? (
+        <form class="form" action="https://api.web3forms.com/submit" method="POST" style="margin-top:2rem;">
+          <input type="hidden" name="access_key" value={SITE.FORM_ACCESS_KEY} />
+          <input type="hidden" name="subject" value={`[${SITE.domain}] ${c.title}`} />
+          <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" />
+          <label>{c.topic}<select name="topic">{c.topics.map((k) => <option>{k}</option>)}</select></label>
+          <label>{c.name}<input name="name" required maxlength="120" /></label>
+          <label>{c.email}<input type="email" name="email" required /></label>
+          <label>{c.msg}<textarea name="message" rows="6" required maxlength="3000"></textarea></label>
+          <button class="btn btn-primary" type="submit" style="justify-self:start;">{c.send}</button>
+        </form>
+      ) : (
+        <div class="notice" style="margin-top:2rem; max-width:560px;">
+          <p>{c.fallback} <a href={`mailto:${SITE.CONTACT_EMAIL}?subject=${encodeURIComponent(c.title)}`}>{SITE.CONTACT_EMAIL}</a></p>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

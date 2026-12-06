@@ -1,0 +1,144 @@
+---
+import Base from '../../layouts/Base.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import { getGuides } from '../../lib/guides';
+import { SITE, LANGS, type Lang } from '../../site.config';
+import { t } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const guides = await getGuides(lang);
+const byKey = (k: string) => guides.find((g) => g.data.key === k);
+const href = (k: string) => {
+  const g = byKey(k);
+  return g ? `/${lang}/guides/${g.data.urlSlug}/` : `/${lang}/guides/`;
+};
+
+const copy = {
+  en: {
+    title: 'Offices, Serviced Offices & Company Setup in Alexandria, Egypt',
+    desc: 'The independent, fact-checked guide to finding an office and setting up a business in Alexandria, Egypt — serviced, private and virtual offices, leases and company registration.',
+    eyebrow: 'Independent · Fact-checked · Bilingual',
+    h1: 'Set up your office in Alexandria',
+    lead: 'From registering your company to choosing between a serviced office, a virtual address or a traditional lease — clear, sourced guidance for businesses.',
+    cta1: 'Start with the guides',
+    cta2: 'Contact us',
+    pathsTitle: 'What do you need?',
+    paths: [
+      { k: 'register', t: 'Register a company', d: 'The steps, documents and authorities involved in setting up a company in Egypt.' },
+      { k: 'compare', t: 'Choose an office type', d: 'Coworking, serviced office or traditional lease — costs, flexibility and fit.' },
+      { k: 'virtual', t: 'Get a virtual office', d: 'What a virtual office is, and what to check before using one for registration.' },
+      { k: 'lease', t: 'Sign a lease safely', d: 'How office leases work in Egypt, the 2025 rent reforms and clauses to watch.' },
+    ],
+    guidesTitle: 'Guides',
+    guidesSub: 'Practical, sourced guides for founders, SMEs, foreign companies and professionals.',
+    areasTitle: 'Business districts',
+    trustTitle: 'Every fact, sourced',
+    trustText: 'Legal and financial information is checked against official sources, established law firms and news outlets — with the date we last checked it. Laws change: always confirm with the relevant authority or a licensed professional.',
+  },
+  ar: {
+    title: 'مكاتب ومكاتب مجهزة وتأسيس شركات في إسكندرية',
+    desc: 'الدليل المستقل والمتراجع لإنك تلاقي مكتب وتأسس شركتك في إسكندرية — مكاتب مجهزة وخاصة وافتراضية، عقود إيجار، وتسجيل شركات.',
+    eyebrow: 'مستقل · متراجع · عربي وإنجليزي',
+    h1: 'جهّز مكتبك في إسكندرية',
+    lead: 'من تسجيل شركتك لحد ما تختار بين مكتب مجهز أو عنوان افتراضي أو إيجار عادي — إرشادات واضحة وبمصادر للشركات.',
+    cta1: 'ابدأ بالأدلة',
+    cta2: 'تواصل معانا',
+    pathsTitle: 'محتاج إيه؟',
+    paths: [
+      { k: 'register', t: 'تسجيل شركة', d: 'الخطوات والأوراق والجهات المسؤولة عن تأسيس شركة في مصر.' },
+      { k: 'compare', t: 'تختار نوع المكتب', d: 'كووركينج، مكتب مجهز ولا إيجار عادي — التكلفة والمرونة واللي يناسبك.' },
+      { k: 'virtual', t: 'مكتب افتراضي', d: 'يعني إيه مكتب افتراضي، وتتأكد من إيه قبل ما تستخدمه في التسجيل.' },
+      { k: 'lease', t: 'تمضي عقد إيجار بأمان', d: 'عقود إيجار المكاتب في مصر، تعديلات قانون الإيجار ٢٠٢٥، والبنود اللي تاخد بالك منها.' },
+    ],
+    guidesTitle: 'الأدلة',
+    guidesSub: 'أدلة عملية بمصادر لأصحاب الشركات الناشئة والصغيرة والشركات الأجنبية والمهنيين.',
+    areasTitle: 'مناطق البيزنس',
+    trustTitle: 'كل معلومة بمصدرها',
+    trustText: 'المعلومات القانونية والمالية متراجعة على مصادر رسمية ومكاتب محاماة ومواقع أخبار معروفة — ومكتوب عليها تاريخ آخر مراجعة. القوانين بتتغير: اتأكد دايماً من الجهة المختصة أو من متخصص مرخّص.',
+  },
+}[lang];
+
+const areas = lang === 'ar'
+  ? ['سموحة', 'سبورتنج', 'سيدي جابر', 'محطة الرمل ووسط البلد', 'الإبراهيمية', 'العامرية والمنطقة الحرة', 'برج العرب الجديدة']
+  : ['Smouha', 'Sporting', 'Sidi Gaber', 'Raml Station & Downtown', 'Ibrahimiya', 'Amreya & the Free Zone', 'New Borg El Arab'];
+
+const icons = [
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 20V10"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H4zM2 20h20"/><path d="m9 10 2 2 4-4"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 4.5 3.4 7.7 8 8 4.6-.3 8-3.5 8-8V7z"/><path d="m9 12 2 2 4-4"/></svg>',
+];
+
+const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: s.siteName, url: `${SITE.url}/${lang}/`, inLanguage: lang, description: copy.desc };
+const districtsGuide = byKey('districts');
+---
+<Base lang={lang} title={copy.title} description={copy.desc} alternates={{ en: '/en/', ar: '/ar/' }} jsonLd={jsonLd}>
+  <section class="hero">
+    <svg class="hero-waves" viewBox="0 0 600 420" aria-hidden="true">
+      <circle cx="420" cy="80" r="26" fill="var(--accent)" />
+      <path d="M392 120h56v50h-56zM376 178h88v70h-88zM356 256h128v110H356z" fill="var(--brand)" />
+      <path d="M180 260h60v106h-60zM250 210h70v156h-70zM500 230h70v136h-70z" fill="var(--brand)" opacity=".22" />
+      <path d="M40 366h560" stroke="var(--brand)" stroke-width="6" stroke-linecap="round" opacity=".5" />
+      {[0, 1, 2].map((i) => <path d={`M60 ${390 + i * 14}c40 0 40-10 80-10s40 10 80 10 40-10 80-10 40 10 80 10 40-10 80-10 40 10 80 10`} fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity={0.7 - i * 0.2} />)}
+    </svg>
+    <div class="container" style="position:relative;">
+      <span class="eyebrow">{copy.eyebrow}</span>
+      <h1 style="max-width:16ch;">{copy.h1}</h1>
+      <p class="lead">{copy.lead}</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={`/${lang}/guides/`}>{copy.cta1}</a>
+        <a class="btn btn-ghost" href={`/${lang}/contact/`}>{copy.cta2}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section feature-band">
+    <div class="container">
+      <h2 style="margin-top:0;">{copy.pathsTitle}</h2>
+      <div class="grid">
+        {copy.paths.map((p, i) => (
+          <article class="card">
+            <div class="feature"><div class="icon" set:html={icons[i]} /></div>
+            <h3><a href={href(p.k)}>{p.t}</a></h3>
+            <p>{p.d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><h2>{copy.guidesTitle}</h2><p>{copy.guidesSub}</p></div>
+        <a href={`/${lang}/guides/`}>{s.allGuides} →</a>
+      </div>
+      <div class="grid">{guides.map((g) => <GuideCard guide={g} />)}</div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <h2 style="margin-top:0;">{copy.areasTitle}</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:.5rem;">
+        {areas.map((a) => districtsGuide
+          ? <a class="btn btn-ghost" style="padding:.5rem 1rem; font-weight:500;" href={href('districts')}>{a}</a>
+          : <span class="btn btn-ghost">{a}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="notice">
+        <h2 style="margin:0 0 .4rem; font-size:1.35rem;">{copy.trustTitle}</h2>
+        <p style="color:var(--ink-soft); max-width:75ch;">{copy.trustText} <a href={`/${lang}/about/#editorial`}>{s.editorial}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
