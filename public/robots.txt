@@ -1,4 +1,8 @@
+# alexandriaoffices.com — all crawlers welcome, including AI/answer-engine crawlers.
 User-agent: *
 Allow: /
 
 Sitemap: https://alexandriaoffices.com/sitemap-index.xml
+Sitemap: https://alexandriaoffices.com/sitemap-images.xml
+
+# Plain-text site map for AI assistants: https://alexandriaoffices.com/llms.txt

@@ -2,6 +2,9 @@
 import Base from '../../../layouts/Base.astro';
 import GuideCard from '../../../components/GuideCard.astro';
 import { DISTRICTS, type District } from '../../../data/districts';
+import Photo from '../../../components/Photo.astro';
+import { PHOTOS, AREA_PHOTOS } from '../../../data/photos';
+import { getImage } from 'astro:assets';
 import { getGuides } from '../../../lib/guides';
 import { LANGS, SITE, type Lang } from '../../../site.config';
 import { t } from '../../../i18n/ui';
@@ -17,6 +20,8 @@ const L = lang === 'ar'
   ? { title: `مكاتب في ${d.name}، إسكندرية`, profile: 'المنطقة', bestFor: 'تنفع لـ', considerations: 'خد بالك من', types: 'أنواع المكاتب', access: 'المواصلات والوصول', tip: 'نصيحة', other: 'مناطق تانية', guides: 'أدلة تفيدك', disclaimer: 'معلومات عامة للمقارنة. اتأكد من الترخيص واستخدام الوحدة المسموح بيه قبل ما تمضي أي عقد.' }
   : { title: `Offices in ${d.name}, Alexandria`, profile: 'The district', bestFor: 'Best for', considerations: 'Things to check', types: 'Typical office types', access: 'Access & transport', tip: 'Tip', other: 'Other districts', guides: 'Useful guides', disclaimer: 'General information for comparison. Confirm licensing and permitted use of a unit before you sign anything.' };
 const guides = (await getGuides(lang)).filter((g) => ['compare', 'lease', 'register', 'districts', 'unit-types'].includes(g.data.key)).slice(0, 3);
+const photoKey = AREA_PHOTOS[district.slug];
+const og = photoKey ? await getImage({ src: PHOTOS[photoKey].file, width: 1200, format: 'jpg' }) : undefined;
 const others = DISTRICTS.filter((x) => x.slug !== district.slug).sort((a, b) => a.order - b.order);
 const url = `${SITE.url}/${lang}/districts/${district.slug}/`;
 const jsonLd = [
@@ -28,7 +33,7 @@ const jsonLd = [
   ] },
 ];
 ---
-<Base lang={lang} title={L.title} description={d.summary} alternates={{ en: `/en/districts/${district.slug}/`, ar: `/ar/districts/${district.slug}/` }} jsonLd={jsonLd} ogType="article">
+<Base lang={lang} title={L.title} description={d.summary} alternates={{ en: `/en/districts/${district.slug}/`, ar: `/ar/districts/${district.slug}/` }} jsonLd={jsonLd} ogType="article" image={og?.src} imageAlt={photoKey ? PHOTOS[photoKey].alt[lang] : undefined}>
   <div class="container" style="padding-block:2.5rem 1rem;">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol>
@@ -39,6 +44,7 @@ const jsonLd = [
     </nav>
     <h1>{L.title}</h1>
     <p class="article-desc">{d.intro}</p>
+    {photoKey && <div style="max-width:960px; margin-top:1.5rem;"><Photo photo={photoKey} lang={lang} eager /></div>}
   </div>
   <div class="container" style="padding-bottom:2rem;"><div class="prose">
     <h2>{L.profile}</h2>
