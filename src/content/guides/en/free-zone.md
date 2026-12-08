@@ -5,7 +5,7 @@ lang: en
 urlSlug: alexandria-public-free-zone-guide
 key: free-zone
 category: Company setup
-updated: 2026-12-06
+updated: 2026-12-08
 order: 13
 sources:
   - title: "Free zones"
@@ -17,6 +17,18 @@ sources:
   - title: "Egypt's public free zones explained: tax breaks, exports, and investor benefits"
     publisher: Middle East Briefing (Dezan Shira & Associates)
     url: https://www.middleeastbriefing.com/news/egypts-public-free-zones-tax-breaks-exports-investor-benefits/
+  - title: "Egypt to add 4 public free zones by 2026-end to boost exports: GAFI"
+    publisher: WAM
+    url: https://www.wam.ae/en/article/bl8phnx-egypt-add-public-free-zones-2026-end-boost-exports
+  - title: "Egypt to launch four new public free zones by 2026"
+    publisher: Egypt Today
+    url: https://www.egypttoday.com/Article/3/141760/Egypt-to-Launch-Four-New-Public-Free-Zones-by-2026
+  - title: "GAFI CEO follows up on expansion plans for free and investment zones"
+    publisher: GAFI, May 2026
+    url: https://www.gafi.gov.eg/English/MediaCenter/News/Pages/GAFI-CEO-Follows-Up-on-Expansion-Plans-for-Free-and-Investment-Zones.aspx
+  - title: "Egypt eyes doubling public free zones to 16 as GAFI targets $140bn exports by 2030"
+    publisher: Arabian Business
+    url: https://www.arabianbusiness.com/politics-economics/egypt-eyes-doubling-public-free-zones-to-16-as-gafi-targets-140bn-exports-by-2030
 ---
 
 Alexandria is Egypt's main Mediterranean port, and its **Public Free Zone in Amreya** is one of the country's established hubs for export-oriented business. If you manufacture, store or trade goods for export, a free zone may offer real advantages. Here's an overview.
@@ -46,9 +58,15 @@ It is usually **less suitable** for businesses that mainly sell to the Egyptian 
 5. **Licensing steps and timeline** for a new project.
 6. **Employment rules** for staff working inside the zone.
 
+## The Alexandria zone in numbers
+
+In June 2026 GAFI said the **Alexandria Public Free Zone** hosts **416 projects** with about **$14.7 billion** of investment and about **55,000 direct jobs**, and that it leads Egypt's free zones by export value (GAFI). See more figures in [Alexandria in numbers](/en/numbers/).
+
 ## New zones planned
 
-Egypt has announced plans for **new public free zones**, including one in **New Borg El Arab** south-west of Alexandria. If you are planning a large facility, ask GAFI about the current status and timeline.
+In August 2025 the government approved **four new public free zones** in **10th of Ramadan, New October, New Borg El Arab and New Alamein**, all export-oriented, with a target of starting operations by the **end of 2026** (WAM, Egypt Today). New Borg El Arab, south-west of Alexandria, is the one closest to the city. Officials have also discussed three more, which would take the total from 9 to 16 public free zones (Arabian Business).
+
+**Status as of December 2026:** in May 2026 GAFI said it was still studying the establishment of new public free zones alongside the existing nine, and we have not found an announcement that any of the four has opened. If you are planning a facility, ask GAFI for the current timeline before you commit.
 
 ## Office or zone — or both?
 

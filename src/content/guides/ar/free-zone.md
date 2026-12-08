@@ -5,7 +5,7 @@ lang: ar
 urlSlug: alexandria-public-free-zone-guide
 key: free-zone
 category: تأسيس الشركات
-updated: 2026-12-06
+updated: 2026-12-08
 order: 13
 sources:
   - title: "المناطق الحرة"
@@ -17,6 +17,18 @@ sources:
   - title: "Egypt's public free zones explained: tax breaks, exports, and investor benefits"
     publisher: Middle East Briefing (Dezan Shira & Associates)
     url: https://www.middleeastbriefing.com/news/egypts-public-free-zones-tax-breaks-exports-investor-benefits/
+  - title: "Egypt to add 4 public free zones by 2026-end to boost exports: GAFI"
+    publisher: WAM
+    url: https://www.wam.ae/en/article/bl8phnx-egypt-add-public-free-zones-2026-end-boost-exports
+  - title: "Egypt to launch four new public free zones by 2026"
+    publisher: Egypt Today
+    url: https://www.egypttoday.com/Article/3/141760/Egypt-to-Launch-Four-New-Public-Free-Zones-by-2026
+  - title: "GAFI CEO follows up on expansion plans for free and investment zones"
+    publisher: GAFI, May 2026
+    url: https://www.gafi.gov.eg/English/MediaCenter/News/Pages/GAFI-CEO-Follows-Up-on-Expansion-Plans-for-Free-and-Investment-Zones.aspx
+  - title: "Egypt eyes doubling public free zones to 16 as GAFI targets $140bn exports by 2030"
+    publisher: Arabian Business
+    url: https://www.arabianbusiness.com/politics-economics/egypt-eyes-doubling-public-free-zones-to-16-as-gafi-targets-140bn-exports-by-2030
 ---
 
 إسكندرية الميناء الرئيسي لمصر على البحر المتوسط، و**المنطقة الحرة العامة في العامرية** من أقدم مراكز البيزنس الموجه للتصدير في البلد. لو بتصنّع أو بتخزّن أو بتتاجر في بضاعة للتصدير، المنطقة الحرة ممكن تديك مميزات حقيقية. ده ملخص.
@@ -46,9 +58,15 @@ sources:
 5. **خطوات الترخيص ومدتها** لمشروع جديد.
 6. **قواعد التوظيف** للي بيشتغلوا جوّه المنطقة.
 
+## المنطقة الحرة بالإسكندرية بالأرقام
+
+في يونيو 2026 هيئة الاستثمار قالت إن **المنطقة الحرة العامة بالإسكندرية** فيها **416 مشروع** باستثمارات حوالي **14.7 مليار دولار** وحوالي **55,000 فرصة عمل مباشرة**، وإنها الأولى بين المناطق الحرة في مصر في قيمة الصادرات (الهيئة). شوف أرقام تانية في [إسكندرية بالأرقام](/ar/numbers/).
+
 ## مناطق جديدة مخططة
 
-مصر أعلنت عن خطط لـ**مناطق حرة عامة جديدة**، منها واحدة في **برج العرب الجديدة** جنوب غرب إسكندرية. لو بتخطط لمنشأة كبيرة، اسأل الهيئة عن وضعها ومواعيدها الحالية.
+في أغسطس 2025 الحكومة وافقت على **أربع مناطق حرة عامة جديدة** في **العاشر من رمضان وأكتوبر الجديدة وبرج العرب الجديدة والعلمين الجديدة**، كلها موجهة للتصدير، ومستهدف تبدأ تشغيل **آخر 2026** (وام، إيجيبت توداي). برج العرب الجديدة، جنوب غرب إسكندرية، هي الأقرب للمدينة. والمسؤولين اتكلموا كمان عن تلاتة زيادة، وده هيخلي العدد 16 منطقة حرة عامة بدل 9 (Arabian Business).
+
+**الوضع لحد ديسمبر 2026:** في مايو 2026 الهيئة قالت إنها لسه بتدرس إنشاء مناطق حرة عامة جديدة جنب التسعة الموجودين، وملقيناش إعلان إن أي واحدة من الأربعة اشتغلت. لو بتخطط لمنشأة، اسأل الهيئة عن المواعيد الحالية قبل ما تلتزم.
 
 ## مكتب ولا منطقة — ولا الاتنين؟
 
