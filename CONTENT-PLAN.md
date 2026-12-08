@@ -4,11 +4,10 @@ How we grow to hundreds of pages **without thin or templated content**: every pa
 have its own substance, cite credible sources for legal/financial facts, and carry a
 "not legal advice" note where relevant. Each batch = ~10 guides × 2 languages = ~20 pages.
 
-## Live (6 Dec 2026): 57 pages
-- 15 guides × EN/AR
-- 7 business district hubs × EN/AR + 2 indexes
-- Business glossary (38 terms) × EN/AR
-- Home, guides index, about, contact × EN/AR + root
+## Live (8 Dec 2026): 68 pages
+- 20 guides × EN/AR (5 with FAQ sections)
+- 7 district hubs × EN/AR + 2 indexes
+- Business glossary × EN/AR; home, guides index, about, contact × EN/AR + root; llms.txt, RSS, sitemaps
 
 ## Biggest levers
 - [ ] **Office price index by district** (quarterly) — needs a repeatable data source
@@ -18,13 +17,13 @@ have its own substance, cite credible sources for legal/financial facts, and car
 
 ## Guide backlog (prioritized)
 ### Batch 3 — company lifecycle
-- [ ] Opening a corporate bank account in Egypt
-- [ ] Commercial register: renewal, amendments and changing activity
+- [x] Opening a corporate bank account in Egypt
+- [x] Commercial register: renewal, amendments and changing activity
 - [ ] Changing your company's address or managers
 - [ ] Increasing capital or adding a partner
 - [ ] Closing or liquidating a company
-- [ ] Trademark registration in Egypt
-- [ ] Import/export registration basics for Alexandria traders
+- [x] Trademark registration in Egypt
+- [x] Import/export registration basics for Alexandria traders
 - [ ] Working with a customs broker at Alexandria port
 - [ ] Choosing an accountant in Alexandria (what to ask)
 - [ ] Choosing a corporate lawyer (what to ask)
@@ -38,7 +37,7 @@ have its own substance, cite credible sources for legal/financial facts, and car
 - [ ] Simplified regime: switching in and out
 
 ### Batch 5 — people
-- [ ] Hiring foreigners: work permits and residency
+- [x] Hiring foreigners: work permits and residency
 - [ ] Employment contract checklist under Law 14/2025
 - [ ] Annual leave, sick leave and public holidays for employers
 - [ ] Remote and hybrid work policies under the new Labour Law
