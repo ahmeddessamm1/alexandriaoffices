@@ -7,6 +7,13 @@ key: lease
 category: Leases
 updated: 2026-12-06
 order: 4
+faq:
+  - q: "What changed in Egypt's old rent law in 2025?"
+    a: "A 2025 reform phases out old-rent contracts: reports say non-residential units leased by individuals get a 5-year transition, with rent rising to five times the legal rent and then by 15% a year. Details are disputed and the law has been challenged in court."
+  - q: "Are new office leases renewed automatically?"
+    a: "No. Leases under Law No. 4 of 1996 follow freedom of contract: the parties agree the term, rent and increases, and the contract ends when the term ends."
+  - q: "What should I check in an office lease?"
+    a: "Permitted use, rent increases, deposit, maintenance, service charges, utilities, fit-out and restoration, early exit and subletting — and that the landlord will provide documents for company registration."
 sources:
   - title: "Egypt rental laws: pro-landlord, neutral or pro-tenant?"
     publisher: Global Property Guide

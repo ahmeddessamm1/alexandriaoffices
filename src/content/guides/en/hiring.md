@@ -7,6 +7,13 @@ key: hiring
 category: Employment
 updated: 2026-12-06
 order: 8
+faq:
+  - q: "When did Egypt's new Labour Law take effect?"
+    a: "Labour Law No. 14 of 2025 took effect on 1 September 2025, replacing the 2003 law, according to EY and Andersen."
+  - q: "How much social insurance does an employer pay in Egypt?"
+    a: "Recent law-firm guides put the employer's share at 18.75% of the insurable wage and the employee's at around 11%, up to an annual cap that changes each January. Confirm current figures with your accountant."
+  - q: "Do employment contracts in Egypt have to be in Arabic?"
+    a: "Summaries of the new Labour Law say contracts must be written in Arabic, with copies for the parties and the relevant authorities."
 sources:
   - title: "Egypt enacts new labor law with changes affecting employers beginning 1 September 2025"
     publisher: EY

@@ -7,6 +7,15 @@ key: register
 category: Company setup
 updated: 2026-12-06
 order: 1
+faq:
+  - q: "How long does it take to register a company in Egypt?"
+    a: "Estimates range from a few business days once the file is complete to two to four weeks, depending on the company type and the approvals your activity needs."
+  - q: "What is the minimum capital for an LLC in Egypt?"
+    a: "Sources disagree: some say there is no statutory minimum, others describe a practical minimum used in applications. Ask GAFI or your lawyer what is currently accepted for your activity."
+  - q: "Can foreigners own 100% of a company in Egypt?"
+    a: "Law-firm sources say 100% foreign ownership is allowed in most sectors, with extra steps such as document legalization and translation."
+  - q: "Where do you register a company in Alexandria?"
+    a: "Through GAFI's Alexandria Investor Services Center, a one-stop shop for company establishment, so you don't need to travel to Cairo."
 sources:
   - title: "Investor Services Center (ISC) Guide"
     publisher: GAFI / Invest in Egypt

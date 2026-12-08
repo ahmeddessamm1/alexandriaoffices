@@ -7,6 +7,13 @@ key: company-tax
 category: Tax
 updated: 2026-12-06
 order: 7
+faq:
+  - q: "What is the corporate income tax rate in Egypt?"
+    a: "PwC's Worldwide Tax Summaries list the standard rate as 22.5%, with different rates for certain sectors. Confirm the rate for your activity with your accountant."
+  - q: "What is the VAT rate in Egypt?"
+    a: "PwC lists the standard VAT rate as 14%, with special rates and exemptions for some goods and services."
+  - q: "Can a new small company use the simplified tax regime?"
+    a: "Possibly. Law No. 6 of 2025 created a turnover-based regime for enterprises with annual turnover up to EGP 20 million. Ask your accountant whether your company qualifies."
 sources:
   - title: "Egypt — corporate taxes and other taxes (Worldwide Tax Summaries)"
     publisher: PwC

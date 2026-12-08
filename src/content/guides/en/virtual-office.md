@@ -7,6 +7,13 @@ key: virtual
 category: Office types
 updated: 2026-12-06
 order: 2
+faq:
+  - q: "Can I register a company in Egypt with a virtual office?"
+    a: "Sources disagree. Some say a physical address backed by a lease is mandatory; others say a virtual office registered for GAFI purposes can work. Only use one if the provider confirms in writing that GAFI accepts its documents for your company type, and check with GAFI or a lawyer."
+  - q: "What does a virtual office usually include?"
+    a: "A business address, mail handling, often a local phone number and call answering, and meeting-room hours or discounted coworking access."
+  - q: "When is a virtual office not enough?"
+    a: "When staff work on site, when your activity needs a licensed premises such as a clinic, or when the provider can't give clear written answers about registration."
 sources:
   - title: "Starting a business in Egypt"
     publisher: Hawksford
