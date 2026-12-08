@@ -3,6 +3,8 @@ import type { APIRoute } from 'astro';
 import { getGuides, guideUrl } from '../lib/guides';
 import { DISTRICTS } from '../data/districts';
 import { SITE } from '../site.config';
+import { TOOLS } from '../data/tools';
+import { STATS } from '../data/stats';
 
 export const GET: APIRoute = async () => {
   const en = await getGuides('en');
@@ -20,6 +22,13 @@ export const GET: APIRoute = async () => {
     '',
     '## Business districts',
     ...DISTRICTS.map((d) => `- [${d.en.name}](${u(`/en/districts/${d.slug}/`)}): ${d.en.summary}`),
+    '',
+    '## Alexandria in numbers (sourced figures for businesses)',
+    `- [All figures with dates and sources](${u('/en/numbers/')}) · [CSV](${u('/data/alexandria-in-numbers.csv')})`,
+    ...STATS.map((x) => `- ${x.en.label}: ${x.value} (${x.asOf}; source: ${x.source.publisher}) ${u(`/en/numbers/#${x.id}`)}`),
+    '',
+    '## Calculators',
+    ...TOOLS.map((x) => `- [${x.en.name}](${u(`/en/tools/${x.slug}/`)}): ${x.en.desc}`),
     '',
     '## Reference',
     `- [Business glossary (English–Arabic)](${u('/en/glossary/')}): company, tax, lease and HR terms`,
