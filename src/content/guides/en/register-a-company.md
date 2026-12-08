@@ -1,5 +1,5 @@
 ---
-title: "How to Register a Company in Alexandria, Egypt: Steps, Documents and Timeline"
+title: "Company Registration in Alexandria, Egypt: Steps, Documents and Timeline"
 description: "Setting up an LLC or one-person company through GAFI's Alexandria Investor Services Center — steps, documents, timeline and where sources disagree."
 lang: en
 urlSlug: how-to-register-a-company-in-alexandria-egypt

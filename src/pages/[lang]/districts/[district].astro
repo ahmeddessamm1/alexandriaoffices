@@ -17,8 +17,8 @@ const { district } = Astro.props as { district: District };
 const d = district[lang];
 const s = t(lang);
 const L = lang === 'ar'
-  ? { title: `مكاتب في ${d.name}، إسكندرية`, profile: 'المنطقة', bestFor: 'تنفع لـ', considerations: 'خد بالك من', types: 'أنواع المكاتب', access: 'المواصلات والوصول', tip: 'نصيحة', other: 'مناطق تانية', guides: 'أدلة تفيدك', disclaimer: 'معلومات عامة للمقارنة. اتأكد من الترخيص واستخدام الوحدة المسموح بيه قبل ما تمضي أي عقد.' }
-  : { title: `Offices in ${d.name}, Alexandria`, profile: 'The district', bestFor: 'Best for', considerations: 'Things to check', types: 'Typical office types', access: 'Access & transport', tip: 'Tip', other: 'Other districts', guides: 'Useful guides', disclaimer: 'General information for comparison. Confirm licensing and permitted use of a unit before you sign anything.' };
+  ? { title: `مكاتب إدارية في ${d.name}، إسكندرية: دليل المنطقة`, profile: 'المنطقة', bestFor: 'تنفع لـ', considerations: 'خد بالك من', types: 'أنواع المكاتب', access: 'المواصلات والوصول', tip: 'نصيحة', other: 'مناطق تانية', guides: 'أدلة تفيدك', disclaimer: 'معلومات عامة للمقارنة. اتأكد من الترخيص واستخدام الوحدة المسموح بيه قبل ما تمضي أي عقد.' }
+  : { title: `Office Space in ${d.name}, Alexandria: District Guide`, profile: 'The district', bestFor: 'Best for', considerations: 'Things to check', types: 'Typical office types', access: 'Access & transport', tip: 'Tip', other: 'Other districts', guides: 'Useful guides', disclaimer: 'General information for comparison. Confirm licensing and permitted use of a unit before you sign anything.' };
 const guides = (await getGuides(lang)).filter((g) => ['compare', 'lease', 'register', 'districts', 'unit-types'].includes(g.data.key)).slice(0, 3);
 const photoKey = AREA_PHOTOS[district.slug];
 const og = photoKey ? await getImage({ src: PHOTOS[photoKey].file, width: 1200, format: 'jpg' }) : undefined;

@@ -1,5 +1,5 @@
 ---
-title: "Coworking vs. Serviced Office vs. Traditional Lease in Alexandria"
+title: "Serviced Office vs. Coworking vs. Traditional Lease in Alexandria"
 description: "Which office type fits your business in Alexandria? Compare coworking, serviced offices and traditional leases on cost, flexibility, setup time and risk."
 lang: en
 urlSlug: coworking-vs-serviced-office-vs-traditional-lease

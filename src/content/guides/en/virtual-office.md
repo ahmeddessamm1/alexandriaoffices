@@ -1,5 +1,5 @@
 ---
-title: "Virtual Offices in Egypt: What They Are and Can You Register a Company With One?"
+title: "Virtual Office in Egypt: Can You Register a Company With One?"
 description: "What a virtual office includes, what it costs to check, and what Egyptian sources say about using a virtual address for company registration with GAFI."
 lang: en
 urlSlug: virtual-office-in-egypt
