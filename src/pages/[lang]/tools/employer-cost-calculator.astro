@@ -1,0 +1,191 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { LANGS, SITE, type Lang } from '../../../site.config';
+import { t } from '../../../i18n/ui';
+import { employerCost, PAYROLL, SI, egp } from '../../../lib/calc';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const ar = lang === 'ar';
+const s = t(lang);
+const url = `${SITE.url}/${lang}/tools/employer-cost-calculator/`;
+const updated = '2026-12-08';
+const money = (n: number, d = 0) => (ar ? `${egp(n, d)} جنيه` : `EGP ${egp(n, d)}`);
+const r0 = employerCost(8500, 2027);
+const rows = [8500, 10000, 15000, 20000, 30000].map((g) => ({ g, r: employerCost(g, 2027) }));
+
+const C = ar
+  ? {
+      title: 'حاسبة تكلفة الموظف على صاحب العمل في مصر 2027',
+      desc: 'احسب تكلفة الموظف الشهرية على الشركة في 2027: المرتب، وحصة صاحب العمل في التأمينات (18.75%)، والحد الأدنى للأجور 8,500 جنيه، والعلاوة السنوية.',
+      h1: 'حاسبة تكلفة الموظف على صاحب العمل',
+      lead: 'اكتب المرتب الإجمالي وشوف الموظف هيكلف الشركة كام في الشهر والسنة، بحصة صاحب العمل في التأمينات وحدود أجر الاشتراك لسنة 2026 أو 2027.',
+      gross: 'المرتب الإجمالي الشهري (جنيه)', ins: 'أجر الاشتراك التأميني (اختياري)', insHint: 'سيبه فاضي لو هو نفس المرتب. بيتحسب جوّه الحد الأدنى والأقصى للسنة.', year: 'السنة', staff: 'عدد الموظفين بنفس المرتب',
+      cost: 'التكلفة الشهرية لكل موظف', employer: 'حصة صاحب العمل في التأمينات (18.75%)', employee: 'حصة الموظف (11%، بتتخصم من مرتبه)', insWage: 'أجر الاشتراك المحسوب', annual: 'التكلفة السنوية لكل موظف', team: 'التكلفة الشهرية لكل الموظفين', raise: 'أقل علاوة سنوية',
+      below: (m: string) => `المرتب أقل من الحد الأدنى للأجور في القطاع الخاص (${m} في الشهر).`,
+      tableTitle: 'أمثلة لسنة 2027', colGross: 'المرتب الإجمالي', colEmployer: 'تأمينات صاحب العمل', colCost: 'التكلفة الشهرية', colAnnual: 'التكلفة السنوية',
+      tableNote: 'الأمثلة بتفترض إن أجر الاشتراك = المرتب الإجمالي، جوّه حدود 2027 المعلنة (3,200 لـ19,300 جنيه). فوق 19,300 جنيه، حصة التأمينات بتقف عند الحد الأقصى.',
+      howTitle: 'الحساب بيتعمل إزاي', how: ['أجر الاشتراك = المرتب (أو الرقم اللي تكتبه)، وميقلش عن الحد الأدنى ولا يزيد عن الحد الأقصى للسنة.', 'حصة صاحب العمل = 18.75% من أجر الاشتراك.', 'التكلفة الشهرية = المرتب الإجمالي + حصة صاحب العمل.', 'العلاوة السنوية = 3% من أجر الاشتراك؛ ومن 2027 أقلها 350 جنيه حسب قرار المجلس القومي للأجور زي ما اتنشر.'],
+      limitsTitle: 'الأرقام المستخدمة', colItem: 'البند', item: ['الحد الأدنى للأجور (قطاع خاص)', 'الحد الأدنى لأجر الاشتراك', 'الحد الأقصى لأجر الاشتراك'],
+      notTitle: 'الحاسبة مش بتحسب', not: ['ضريبة كسب العمل اللي بتتخصم من مرتب الموظف.', 'التأمين الصحي الشامل في المحافظات اللي اتطبق فيها، وأي مساهمات تانية.', 'المكافآت والحوافز والبدلات اللي مش داخلة في المرتب اللي كتبته، وتكلفة المكتب والأجهزة.'],
+      faqTitle: 'أسئلة شائعة',
+      faq: [
+        { q: 'الموظف بيكلف صاحب العمل كام فوق المرتب في مصر؟', a: 'أساساً حصة صاحب العمل في التأمينات الاجتماعية: 18.75% من أجر الاشتراك، جوّه حد أدنى وأقصى بيزيدوا كل يناير. لموظف بمرتب 8,500 جنيه في 2027، ده حوالي 1,594 جنيه في الشهر، والتكلفة الإجمالية حوالي 10,094 جنيه.' },
+        { q: 'الحد الأدنى للأجور في القطاع الخاص 2027 كام؟', a: '8,500 جنيه في الشهر من أول يناير 2027، بدل 7,000 جنيه، بقرار المجلس القومي للأجور في نوفمبر 2026. وأقل أجر للساعة للعمل المؤقت أو الجزئي 34 جنيه صافي.' },
+        { q: 'حدود أجر الاشتراك التأميني 2027 كام؟', a: 'اتنشر في نوفمبر 2026 إن الحد الأدنى هيبقى 3,200 جنيه والأقصى 19,300 جنيه من يناير 2027، بدل 2,700 و16,700 جنيه في 2026. اتأكد من الهيئة القومية للتأمين الاجتماعي.' },
+        { q: 'العلاوة السنوية الإلزامية كام؟', a: 'قانون العمل 14 لسنة 2025 بيفرض علاوة دورية لا تقل عن 3% من أجر الاشتراك. وقرار نوفمبر 2026، زي ما اتنشر، بيقول إنها متقلش عن 350 جنيه من السنة المالية 2027.' },
+      ],
+      sourcesTitle: 'المصادر', sourcesNote: 'الحاسبة تقدير مش استشارة قانونية أو محاسبية. النسب والحدود بتتغير كل سنة؛ اتأكد مع محاسبك ومن الهيئة القومية للتأمين الاجتماعي.',
+      crumbs: 'الحاسبات', updatedLabel: 'آخر مراجعة: 8 ديسمبر 2026', guide: 'اقرا دليل الحد الأدنى للأجور 2027',
+    }
+  : {
+      title: 'Employer Cost Calculator Egypt 2027: Salary Plus Social Insurance',
+      desc: 'Work out what an employee costs a company in Egypt in 2027: salary, the employer’s 18.75% social insurance share, the EGP 8,500 minimum wage and the annual raise.',
+      h1: 'Employer cost calculator',
+      lead: 'Enter a gross salary to see what an employee costs the company each month and year, with the employer’s social insurance share and the insurable-wage limits for 2026 or 2027.',
+      gross: 'Gross monthly salary (EGP)', ins: 'Insurable wage (optional)', insHint: 'Leave empty if it equals the salary. It is kept within the year’s minimum and maximum.', year: 'Year', staff: 'Employees on this salary',
+      cost: 'Monthly cost per employee', employer: 'Employer social insurance (18.75%)', employee: 'Employee share (11%, deducted from pay)', insWage: 'Insurable wage used', annual: 'Annual cost per employee', team: 'Monthly cost for all employees', raise: 'Minimum annual raise',
+      below: (m: string) => `This salary is below the private-sector minimum wage (${m} a month).`,
+      tableTitle: 'Examples for 2027', colGross: 'Gross salary', colEmployer: 'Employer social insurance', colCost: 'Monthly cost', colAnnual: 'Annual cost',
+      tableNote: 'Examples assume the insurable wage equals the gross salary, within the reported 2027 limits (EGP 3,200 to 19,300). Above EGP 19,300, the insurance share stops growing at the cap.',
+      howTitle: 'How it is calculated', how: ['Insurable wage = the salary (or the figure you enter), kept between the year’s minimum and maximum.', 'Employer share = 18.75% of the insurable wage.', 'Monthly cost = gross salary + employer share.', 'Annual raise = 3% of the insurable wage; from 2027 at least EGP 350, according to reports of the National Wages Council decision.'],
+      limitsTitle: 'Figures used', colItem: 'Item', item: ['Private-sector minimum wage', 'Minimum insurable wage', 'Maximum insurable wage'],
+      notTitle: 'What this calculator leaves out', not: ['Payroll income tax, which is withheld from the employee’s pay.', 'Universal Health Insurance contributions in governorates where the system applies, and any other contributions.', 'Bonuses, incentives and allowances not included in the salary you entered, and the cost of desks and equipment.'],
+      faqTitle: 'Frequently asked questions',
+      faq: [
+        { q: 'How much does an employee cost an employer in Egypt on top of salary?', a: 'Mainly the employer’s social insurance share: 18.75% of the insurable wage, within a minimum and maximum that rise every January. For an employee on EGP 8,500 in 2027 that is about EGP 1,594 a month, for a total cost of about EGP 10,094.' },
+        { q: 'What is the private-sector minimum wage in 2027?', a: 'EGP 8,500 a month from 1 January 2027, up from EGP 7,000, set by the National Wages Council in November 2026. The minimum for temporary or part-time work is EGP 34 net an hour.' },
+        { q: 'What are the 2027 insurable wage limits?', a: 'It was reported in November 2026 that the minimum will be EGP 3,200 and the maximum EGP 19,300 from January 2027, up from EGP 2,700 and EGP 16,700 in 2026. Confirm with the National Organization for Social Insurance.' },
+        { q: 'What is the mandatory annual raise?', a: 'Labour Law No. 14 of 2025 requires a periodic raise of at least 3% of the insurable wage. The November 2026 decision, as reported, sets a floor of EGP 350 from the 2027 financial year.' },
+      ],
+      sourcesTitle: 'Sources', sourcesNote: 'This calculator is an estimate, not legal or accounting advice. Rates and limits change every year; confirm with your accountant and the National Organization for Social Insurance.',
+      crumbs: 'Calculators', updatedLabel: 'Last checked: 8 December 2026', guide: 'Read the 2027 minimum wage guide',
+    };
+
+const sources = [
+  { title: 'Egypt sets private-sector minimum wage at EGP 8,500 starting 2027', publisher: 'Egyptian Streets, 16 November 2026', url: 'https://egyptianstreets.com/2026/11/16/egypt-sets-private-sector-minimum-wage-at-egp-8500-starting-2027/' },
+  { title: 'Egypt raises minimum wage for private sector from January 2027', publisher: 'Arab Finance', url: 'https://arabfinance.com/en/news/newdetails/egypt-raises-minimum-wage-for-private-sector-from-January-2027' },
+  { title: 'الحكومة تعلن رفع الحد الأدنى للأجور بالقطاع الخاص لـ8500 جنيه من أول يناير 2027', publisher: 'اليوم السابع', url: 'https://youm7.com/7619636' },
+  { title: 'Egypt: other taxes (social insurance rates and 2026 limits)', publisher: 'PwC Worldwide Tax Summaries', url: 'https://taxsummaries.pwc.com/egypt/individual/other-taxes' },
+  { title: 'National Organization for Social Insurance raises minimum insurable wage to EGP 2.7k', publisher: 'Enterprise, 1 December 2025', url: 'https://enterpriseam.com/egypt/2025/12/01/national-organization-for-social-ins-raises-minimum-insurable-wage-to-egp-2-7k/' },
+  { title: 'رفع الحد الأدنى والأقصى لأجر الاشتراك التأميني من يناير 2027', publisher: 'بنكير، 18 نوفمبر 2026', url: 'https://www.banker.news/161536' },
+  { title: 'Egypt enacts new labor law with changes affecting employers beginning 1 September 2025', publisher: 'EY Global Tax Alert', url: 'https://www.ey.com/en_gl/technical/tax-alerts/egypt-enacts-new-labor-law-with-changes-affecting-employers-beginning-1-september-2025' },
+];
+
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: C.h1, url, inLanguage: lang, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EGP' }, description: C.desc, dateModified: updated },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: C.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: s.breadcrumbHome, item: `${SITE.url}/${lang}/` },
+    { '@type': 'ListItem', position: 2, name: C.crumbs, item: `${SITE.url}/${lang}/tools/` },
+    { '@type': 'ListItem', position: 3, name: C.h1, item: url },
+  ] },
+];
+---
+<Base lang={lang} title={C.title} description={C.desc} alternates={{ en: '/en/tools/employer-cost-calculator/', ar: '/ar/tools/employer-cost-calculator/' }} jsonLd={jsonLd}>
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href={`/${lang}/`}>{s.breadcrumbHome}</a></li><li><a href={`/${lang}/tools/`}>{C.crumbs}</a></li><li aria-current="page">{C.h1}</li></ol></nav>
+      <h1>{C.h1}</h1>
+      <p class="lead">{C.lead}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <form class="calc" id="ecost" data-lang={lang} onsubmit="return false">
+        <div class="calc-bar" aria-hidden="true"><span>{C.cost}</span><strong data-bar>{money(r0.monthly)}</strong></div>
+        <div class="calc-in">
+          <label for="ec-gross">{C.gross}<input id="ec-gross" type="number" inputmode="decimal" min="0" step="any" value="8500" /></label>
+          <div class="presets" role="group" aria-label={C.gross}>{[8500, 12000, 20000, 35000].map((v) => <button type="button" data-set={v}>{egp(v, 0)}</button>)}</div>
+          <label for="ec-ins">{C.ins}<span class="hint">{C.insHint}</span><input id="ec-ins" type="number" inputmode="decimal" min="0" step="any" placeholder={egp(8500, 0)} /></label>
+          <label for="ec-year">{C.year}<select id="ec-year"><option value="2027" selected>2027</option><option value="2026">2026</option></select></label>
+          <label for="ec-staff">{C.staff}<input id="ec-staff" type="number" inputmode="numeric" min="1" step="1" value="1" /></label>
+        </div>
+        <div class="calc-out" role="status" aria-live="polite">
+          <span class="label">{C.cost}</span>
+          <span class="big" data-out="monthly">{money(r0.monthly)}</span>
+          <dl>
+            <dt>{C.employer}</dt><dd data-out="employer">{money(r0.employerSI, 2)}</dd>
+            <dt>{C.employee}</dt><dd data-out="employee">{money(r0.employeeSI, 2)}</dd>
+            <dt>{C.insWage}</dt><dd data-out="insWage">{money(r0.insWage)}</dd>
+            <dt>{C.annual}</dt><dd data-out="annual">{money(r0.annual)}</dd>
+            <dt>{C.team}</dt><dd data-out="team">{money(r0.monthly)}</dd>
+            <dt>{C.raise}</dt><dd data-out="raise">{money(r0.raise)}</dd>
+          </dl>
+          <span class="flag" data-out="below" hidden>{C.below(money(PAYROLL[2027].minWage))}</span>
+        </div>
+      </form>
+
+      <div class="prose">
+        <p><a href={`/${lang}/guides/minimum-wage-2027-egypt-employers/`}>{C.guide}</a></p>
+        <h2>{C.tableTitle}</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">{C.colGross}</th><th scope="col">{C.colEmployer}</th><th scope="col">{C.colCost}</th><th scope="col">{C.colAnnual}</th></tr></thead>
+            <tbody>{rows.map(({ g, r }) => <tr><td class="num">{money(g)}</td><td class="num">{money(r.employerSI, 2)}</td><td class="num">{money(r.monthly, 2)}</td><td class="num">{money(r.annual)}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>{C.tableNote}</p>
+        <h2>{C.howTitle}</h2>
+        <ol>{C.how.map((x) => <li>{x}</li>)}</ol>
+        <h2>{C.limitsTitle}</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">{C.colItem}</th><th scope="col">2026</th><th scope="col">2027</th></tr></thead>
+            <tbody>
+              <tr><td>{C.item[0]}</td><td class="num">{money(PAYROLL[2026].minWage)}</td><td class="num">{money(PAYROLL[2027].minWage)}</td></tr>
+              <tr><td>{C.item[1]}</td><td class="num">{money(PAYROLL[2026].insMin)}</td><td class="num">{money(PAYROLL[2027].insMin)}</td></tr>
+              <tr><td>{C.item[2]}</td><td class="num">{money(PAYROLL[2026].insMax)}</td><td class="num">{money(PAYROLL[2027].insMax)}</td></tr>
+              <tr><td>{ar ? 'حصة صاحب العمل / الموظف' : 'Employer / employee share'}</td><td class="num">{SI.employer * 100}% / {SI.employee * 100}%</td><td class="num">{SI.employer * 100}% / {SI.employee * 100}%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2>{C.notTitle}</h2>
+        <ul>{C.not.map((x) => <li>{x}</li>)}</ul>
+        <section class="faq" aria-labelledby="faq-h">
+          <h2 id="faq-h">{C.faqTitle}</h2>
+          {C.faq.map((f) => <div class="faq-item"><h3>{f.q}</h3><p>{f.a}</p></div>)}
+        </section>
+        <section class="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">{C.sourcesTitle}</h2>
+          <p>{C.sourcesNote} {C.updatedLabel}.</p>
+          <ol>{sources.map((x) => <li><a href={x.url} rel="noopener" target="_blank">{x.title}</a>, {x.publisher}</li>)}</ol>
+        </section>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  import { employerCost, PAYROLL, egp, type PayrollYear } from '../../../lib/calc';
+  const form = document.getElementById('ecost') as HTMLFormElement | null;
+  if (form) {
+    const ar = form.dataset.lang === 'ar';
+    const $ = (id: string) => form.querySelector(id) as HTMLInputElement;
+    const gross = $('#ec-gross'), ins = $('#ec-ins'), year = form.querySelector('#ec-year') as HTMLSelectElement, staff = $('#ec-staff');
+    const out = (k: string) => form.querySelector(`[data-out="${k}"]`) as HTMLElement;
+    const bar = form.querySelector('[data-bar]') as HTMLElement;
+    const money = (n: number, d = 0) => (ar ? `${egp(n, d)} جنيه` : `EGP ${egp(n, d)}`);
+    const run = () => {
+      const y = Number(year.value) as PayrollYear;
+      const g = Math.max(0, Number(gross.value) || 0);
+      const r = employerCost(g, y, Number(ins.value) || undefined);
+      const n = Math.max(1, Math.floor(Number(staff.value) || 1));
+      out('monthly').textContent = money(r.monthly);
+      out('employer').textContent = money(r.employerSI, 2);
+      out('employee').textContent = money(r.employeeSI, 2);
+      out('insWage').textContent = money(r.insWage);
+      out('annual').textContent = money(r.annual);
+      out('team').textContent = money(r.monthly * n);
+      out('raise').textContent = money(r.raise);
+      const flag = out('below');
+      flag.hidden = !r.belowMin;
+      flag.textContent = ar ? `المرتب أقل من الحد الأدنى للأجور في القطاع الخاص (${money(PAYROLL[y].minWage)} في الشهر).` : `This salary is below the private-sector minimum wage (${money(PAYROLL[y].minWage)} a month).`;
+      bar.textContent = out('monthly').textContent;
+    };
+    form.addEventListener('input', run);
+    form.querySelectorAll<HTMLButtonElement>('[data-set]').forEach((b) => b.addEventListener('click', () => { gross.value = b.dataset.set ?? ''; run(); }));
+    run();
+  }
+</script>

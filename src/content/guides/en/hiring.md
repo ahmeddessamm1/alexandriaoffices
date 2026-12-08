@@ -5,7 +5,7 @@ lang: en
 urlSlug: hiring-your-first-employees-in-egypt
 key: hiring
 category: Employment
-updated: 2026-12-06
+updated: 2026-12-08
 order: 8
 faq:
   - q: "When did Egypt's new Labour Law take effect?"
@@ -33,6 +33,9 @@ sources:
 ---
 
 Your first hires are a big step. Egypt's employment rules changed significantly in 2025 with a **new Labour Law**, and social insurance obligations start from an employee's first day. Here's what to know before you sign your first contract.
+
+> **From 1 January 2027 the private-sector minimum wage is EGP 8,500 a month.** See [what it costs per employee](/en/guides/minimum-wage-2027-egypt-employers/) or use the [employer cost calculator](/en/tools/employer-cost-calculator/).
+
 
 > **General information, not legal advice.** Employment law is detailed and changing. Use a lawyer for contracts and an accountant for payroll.
 

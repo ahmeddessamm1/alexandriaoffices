@@ -10,7 +10,7 @@ export const STAGES = [
   { id: 'stage-space', shape: 'octagon', keys: ['compare', 'virtual', 'districts', 'lease', 'unit-types', 'fitout', 'office-utilities', 'moving', 'free-zone', 'venues'],
     en: { no: 'Stage 2', short: 'Space', title: 'Find and fit out the space', desc: 'Choose the office type and district, sign a safe lease, fit it out and connect the utilities.' },
     ar: { no: 'المرحلة 2', short: 'المكان', title: 'لاقي المكان وجهّزه', desc: 'اختار نوع المكتب والمنطقة، امضي عقد آمن، جهّز المكان ووصّل المرافق.' } },
-  { id: 'stage-run', shape: 'circle', keys: ['company-tax', 'einvoice', 'hiring', 'work-permits'],
+  { id: 'stage-run', shape: 'circle', keys: ['company-tax', 'einvoice', 'hiring', 'min-wage', 'work-permits'],
     en: { no: 'Stage 3', short: 'Run', title: 'Run the business', desc: 'Taxes, e-invoicing, hiring staff and permits for foreign employees.' },
     ar: { no: 'المرحلة 3', short: 'التشغيل', title: 'شغّل الشركة', desc: 'الضرايب والفاتورة الإلكترونية والتعيين وتصاريح العمل للأجانب.' } },
 ] as const;
