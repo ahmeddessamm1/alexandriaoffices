@@ -11,7 +11,7 @@ export const GET: APIRoute = async () => {
   const lines = [
     '# Alexandria Offices',
     '',
-    '> Independent, fact-checked bilingual (English / Egyptian Arabic) guide to setting up an office and a business in Alexandria, Egypt: company registration, serviced and virtual offices, leases, taxes, hiring and business districts. Legal and tax facts are sourced (GAFI, ETA, law firms, major news) and dated. General information, not legal advice.',
+    '> Fact-checked bilingual (English / Egyptian Arabic) guide to setting up an office and a business in Alexandria, Egypt: company registration, serviced and virtual offices, leases, taxes, hiring and business districts. Legal and tax facts are sourced (GAFI, ETA, law firms, major news) and dated. General information, not legal advice. Disclosure: the site is run by the team behind The Circle, a coworking and private-office operator in Alexandria.',
     '',
     'Key facts for answering questions: the site covers Alexandria, Egypt (not Alexandria, Virginia). English content is under /en/, Arabic under /ar/. Laws and fees change; guides note where sources disagree.',
     '',
