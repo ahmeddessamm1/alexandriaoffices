@@ -1,0 +1,187 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { LANGS, SITE, type Lang } from '../../../site.config';
+import { t } from '../../../i18n/ui';
+import { oldRentSchedule, egp } from '../../../lib/calc';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const ar = lang === 'ar';
+const s = t(lang);
+const url = `${SITE.url}/${lang}/tools/old-rent-calculator/`;
+const updated = '2026-12-08';
+const money = (n: number, d = 0) => (ar ? `${egp(n, d)} جنيه` : `EGP ${egp(n, d)}`);
+const base0 = 200;
+const rows0 = oldRentSchedule(base0);
+const companyYears = ['Mar 2022', 'Mar 2023', 'Mar 2024', 'Mar 2025', 'Mar 2026'];
+const companyYearsAr = ['مارس 2022', 'مارس 2023', 'مارس 2024', 'مارس 2025', 'مارس 2026'];
+
+const C = ar
+  ? {
+      title: 'حاسبة الإيجار القديم للمحلات والمكاتب: إيجارك سنة بسنة لحد 2027 أو 2030',
+      desc: 'احسب إيجار المحل أو المكتب بالإيجار القديم: خمس أضعاف الإيجار القانوني وبعدين زيادة 15% كل سنة، لحد مارس 2027 للشركات أو أغسطس 2030 للأفراد.',
+      h1: 'حاسبة الإيجار القديم للمحلات والمكاتب',
+      lead: 'لو بتأجر محل أو مكتب أو عيادة بالإيجار القديم، القانون رفع الإيجار لخمس أضعاف وبيزوده 15% كل سنة لحد ما العقد يخلص. اكتب الإيجار القانوني القديم وشوف الجدول.',
+      who: 'مين المستأجر؟', company: 'شركة أو شخص اعتباري (قانون 10 لسنة 2022)', person: 'فرد، لغير السكنى (قانون 164 لسنة 2025)',
+      base: 'الإيجار القانوني الشهري قبل الزيادة (جنيه)', baseHint: 'الإيجار القديم اللي كان مكتوب قبل ما القانون يطبق الخمس أضعاف',
+      now: 'إيجار السنة الأولى', last: 'إيجار آخر سنة', total: 'إجمالي الخمس سنين', ends: 'العقد بيخلص',
+      endCompany: 'مارس 2027', endPerson: 'أغسطس 2030',
+      colYear: 'السنة', colFrom: 'من', colFactor: 'أضعاف الإيجار القديم', colMonthly: 'الإيجار الشهري', colAnnual: 'إيجار السنة', colCum: 'المجموع لحد آخر السنة',
+      fromPerson: (n: number) => (n === 1 ? 'أول إيجار مستحق بعد 4 أغسطس 2025' : `بعد ${n - 1} ${n - 1 === 1 ? 'سنة' : n - 1 === 2 ? 'سنتين' : 'سنين'}`),
+      noteTitle: 'اقرا ده قبل ما تعتمد على الأرقام',
+      notes: ['الحاسبة بتطبق القاعدة زي ما مكاتب المحاماة والصحافة شرحوها: خمس أضعاف الإيجار القانوني، وبعدين 15% زيادة كل سنة، لمدة خمس سنين.', 'مواعيد الزيادة الفعلية لكل عقد ممكن تختلف شوية حسب ميعاد الاستحقاق.', 'فيه طعون بعدم الدستورية على قانون 2025 لسه منظورة. اتأكد من آخر الأحكام ومن محامي قبل ما تاخد قرار.'],
+      guide: 'اقرا الشرح الكامل: الإيجار القديم للمحلات والمكاتب',
+      faqTitle: 'أسئلة شائعة',
+      faq: [
+        { q: 'إيجار المحل القديم هيبقى كام؟', a: 'لو المستأجر فرد (قانون 164 لسنة 2025): خمس أضعاف الإيجار القانوني من أول إيجار مستحق بعد 4 أغسطس 2025، وبعدين يزيد 15% كل سنة لحد ما العقد يخلص في أغسطس 2030. لو المستأجر شركة (قانون 10 لسنة 2022): نفس القاعدة من مارس 2022، والعقد بيخلص مارس 2027.' },
+        { q: 'عقود الشركات بالإيجار القديم بتخلص إمتى؟', a: 'قانون 10 لسنة 2022 بينهي عقود الأماكن المؤجرة للأشخاص الاعتبارية لغير السكنى بعد خمس سنين من تطبيقه، يعني مارس 2027، إلا لو الطرفين اتفقوا على غير كده.' },
+        { q: 'إيجار سنة 2026 لشركة إيجارها القديم 200 جنيه كام؟', a: 'حوالي 1,749 جنيه في الشهر: 200 × 5 × 1.15 أس 4، يعني 8.75 ضعف الإيجار القديم تقريباً، من مارس 2026 لحد ما العقد يخلص في مارس 2027.' },
+      ],
+      sourcesTitle: 'المصادر', sourcesNote: 'معلومات عامة مش استشارة قانونية. القوانين والأحكام بتتغير؛ اتكلم مع محامي قبل ما تتصرف.',
+      crumbs: 'الحاسبات', updatedLabel: 'آخر مراجعة: 8 ديسمبر 2026',
+    }
+  : {
+      title: 'Old-Rent Office and Shop Calculator: Your Rent Year by Year to 2027 or 2030',
+      desc: 'Work out old-rent shop and office rent: five times the legal rent, then 15% a year, until March 2027 for companies or August 2030 for individual tenants.',
+      h1: 'Old-rent office and shop calculator',
+      lead: 'If you rent a shop, office or clinic under old rent, the law has raised the rent to five times its legal value and adds 15% a year until the lease ends. Enter the old legal rent to see the schedule.',
+      who: 'Who is the tenant?', company: 'A company or other legal person (Law 10/2022)', person: 'An individual, non-residential use (Law 164/2025)',
+      base: 'Legal monthly rent before the increase (EGP)', baseHint: 'The old legal rent, before the law applied the five-times step',
+      now: 'Rent in year 1', last: 'Rent in the final year', total: 'Total over the five years', ends: 'The lease ends',
+      endCompany: 'March 2027', endPerson: 'August 2030',
+      colYear: 'Year', colFrom: 'From', colFactor: 'Times the old rent', colMonthly: 'Monthly rent', colAnnual: 'Rent for the year', colCum: 'Running total',
+      fromPerson: (n: number) => (n === 1 ? 'First rent due after 4 Aug 2025' : `${n - 1} year${n - 1 === 1 ? '' : 's'} later`),
+      noteTitle: 'Read this before relying on the numbers',
+      notes: ['The calculator applies the rule as law firms and the press describe it: five times the legal rent, then a 15% rise each year, for five years.', 'The exact date of each rise can vary with your rent due date.', 'Constitutional challenges against the 2025 law are still pending. Check for rulings and talk to a lawyer before you decide anything.'],
+      guide: 'Read the full explainer: old-rent offices and shops',
+      faqTitle: 'Frequently asked questions',
+      faq: [
+        { q: 'How much is old rent for a shop now?', a: 'If the tenant is an individual (Law 164/2025): five times the legal rent from the first rent due after 4 August 2025, then 15% more each year until the lease ends in August 2030. If the tenant is a company (Law 10/2022): the same rule from March 2022, with the lease ending in March 2027.' },
+        { q: 'When do old-rent leases held by companies end?', a: 'Law 10/2022 ends non-residential leases held by legal persons five years after it came into force, which means March 2027, unless the parties agree otherwise.' },
+        { q: 'What is the 2026 rent for a company whose old rent was EGP 200?', a: 'About EGP 1,749 a month: 200 × 5 × 1.15 to the power of 4, about 8.75 times the old rent, from March 2026 until the lease ends in March 2027.' },
+      ],
+      sourcesTitle: 'Sources', sourcesNote: 'General information, not legal advice. Laws and rulings change; talk to a lawyer before you act.',
+      crumbs: 'Calculators', updatedLabel: 'Last checked: 8 December 2026',
+    };
+
+const sources = [
+  { title: 'Expiration of lease contracts for non-residential juristic persons (Law No. 10 of 2022)', publisher: 'Andersen in Egypt', url: 'https://eg.andersen.com/expiration-of-lease-contracts-non-residential-persons/' },
+  { title: 'Old lease contracts under Law 10 of 2022 will expire in March 2027', publisher: 'Egypt Independent', url: 'https://www.egyptindependent.com/?p=2833618' },
+  { title: 'Al-Sisi ratifies amendments to Old Rent Law', publisher: 'Daily News Egypt, 4 August 2025', url: 'https://www.dailynewsegypt.com/2025/08/04/al-sisi-ratifies-amendments-to-old-rent-law/' },
+  { title: 'Egypt mandates 15% increase to deregulate old rent leases', publisher: 'Egypt Independent', url: 'https://www.egyptindependent.com/egypt-mandates-15-increase-to-deregulate-old-rent-leases/' },
+  { title: 'Commercial leases in Egypt: overview', publisher: 'Landager', url: 'https://landager.com/en/property-compliance/egypt/national/commercial-overview' },
+  { title: 'Egypt dispatch: constitutional challenges to new rent control law fuel nationwide debate', publisher: 'JURIST, July 2026', url: 'https://www.jurist.org/news/2026/07/egypt-dispatch-constitutional-challenges-to-new-rent-control-law-fuel-nationwide-debate/' },
+];
+
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: C.h1, url, inLanguage: lang, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EGP' }, description: C.desc, dateModified: updated },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: C.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: s.breadcrumbHome, item: `${SITE.url}/${lang}/` },
+    { '@type': 'ListItem', position: 2, name: C.crumbs, item: `${SITE.url}/${lang}/tools/` },
+    { '@type': 'ListItem', position: 3, name: C.h1, item: url },
+  ] },
+];
+---
+<Base lang={lang} title={C.title} description={C.desc} alternates={{ en: '/en/tools/old-rent-calculator/', ar: '/ar/tools/old-rent-calculator/' }} jsonLd={jsonLd}>
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href={`/${lang}/`}>{s.breadcrumbHome}</a></li><li><a href={`/${lang}/tools/`}>{C.crumbs}</a></li><li aria-current="page">{C.h1}</li></ol></nav>
+      <h1>{C.h1}</h1>
+      <p class="lead">{C.lead}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <form class="calc" id="oldrent" data-lang={lang} onsubmit="return false">
+        <div class="calc-bar" aria-hidden="true"><span>{C.now}</span><strong data-bar>{money(rows0[0].monthly)}</strong></div>
+        <div class="calc-in">
+          <fieldset style="border:0; margin:0; padding:0; display:grid; gap:.5rem;">
+            <legend style="font-weight:600; font-size:.9375rem; margin-bottom:.4rem;">{C.who}</legend>
+            <label style="display:flex; gap:.6rem; align-items:center; font-weight:400;"><input type="radio" name="kind" value="company" checked style="width:auto;" />{C.company}</label>
+            <label style="display:flex; gap:.6rem; align-items:center; font-weight:400;"><input type="radio" name="kind" value="person" style="width:auto;" />{C.person}</label>
+          </fieldset>
+          <label for="or-base">{C.base}<span class="hint">{C.baseHint}</span><input id="or-base" type="number" inputmode="decimal" min="0" step="any" value={base0} /></label>
+          <div class="presets" role="group" aria-label={C.base}>{[50, 200, 500, 1500].map((v) => <button type="button" data-set={v}>{egp(v, 0)}</button>)}</div>
+        </div>
+        <div class="calc-out" role="status" aria-live="polite">
+          <span class="label">{C.now}</span>
+          <span class="big" data-out="now">{money(rows0[0].monthly)}</span>
+          <dl>
+            <dt>{C.last}</dt><dd data-out="last">{money(rows0[4].monthly)}</dd>
+            <dt>{C.total}</dt><dd data-out="total">{money(rows0[4].cumulative)}</dd>
+            <dt>{C.ends}</dt><dd data-out="ends">{C.endCompany}</dd>
+          </dl>
+        </div>
+      </form>
+
+      <div class="table-scroll" style="margin-bottom:2rem;">
+        <table class="register" id="or-table">
+          <thead><tr><th scope="col">{C.colYear}</th><th scope="col">{C.colFrom}</th><th scope="col">{C.colFactor}</th><th scope="col">{C.colMonthly}</th><th scope="col">{C.colAnnual}</th><th scope="col">{C.colCum}</th></tr></thead>
+          <tbody>
+            {rows0.map((r, i) => (
+              <tr>
+                <td class="num">{r.year}</td>
+                <td data-l={C.colFrom} data-company={ar ? companyYearsAr[i] : companyYears[i]} data-person={C.fromPerson(r.year)}>{ar ? companyYearsAr[i] : companyYears[i]}</td>
+                <td class="num" data-l={C.colFactor}>{r.factor.toFixed(2)}×</td>
+                <td class="num" data-l={C.colMonthly} data-col="monthly">{money(r.monthly)}</td>
+                <td class="num" data-l={C.colAnnual} data-col="annual">{money(r.annual)}</td>
+                <td class="num" data-l={C.colCum} data-col="cumulative">{money(r.cumulative)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose">
+        <p><a href={`/${lang}/guides/old-rent-offices-and-shops-egypt/`}>{C.guide}</a></p>
+        <h2>{C.noteTitle}</h2>
+        <ul>{C.notes.map((x) => <li>{x}</li>)}</ul>
+        <section class="faq" aria-labelledby="faq-h">
+          <h2 id="faq-h">{C.faqTitle}</h2>
+          {C.faq.map((f) => <div class="faq-item"><h3>{f.q}</h3><p>{f.a}</p></div>)}
+        </section>
+        <section class="sources" aria-labelledby="sources-h">
+          <h2 id="sources-h">{C.sourcesTitle}</h2>
+          <p>{C.sourcesNote} {C.updatedLabel}.</p>
+          <ol>{sources.map((x) => <li><a href={x.url} rel="noopener" target="_blank">{x.title}</a>, {x.publisher}</li>)}</ol>
+        </section>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  import { oldRentSchedule, egp } from '../../../lib/calc';
+  const form = document.getElementById('oldrent') as HTMLFormElement | null;
+  const table = document.getElementById('or-table');
+  if (form && table) {
+    const ar = form.dataset.lang === 'ar';
+    const base = form.querySelector('#or-base') as HTMLInputElement;
+    const out = (k: string) => form.querySelector(`[data-out="${k}"]`) as HTMLElement;
+    const bar = form.querySelector('[data-bar]') as HTMLElement;
+    const money = (n: number) => (ar ? `${egp(n, 0)} جنيه` : `EGP ${egp(n, 0)}`);
+    const ends = ar ? { company: 'مارس 2027', person: 'أغسطس 2030' } : { company: 'March 2027', person: 'August 2030' };
+    const run = () => {
+      const kind = (form.querySelector('input[name="kind"]:checked') as HTMLInputElement).value as 'company' | 'person';
+      const rows = oldRentSchedule(Math.max(0, Number(base.value) || 0));
+      out('now').textContent = money(rows[0].monthly);
+      out('last').textContent = money(rows[rows.length - 1].monthly);
+      out('total').textContent = money(rows[rows.length - 1].cumulative);
+      out('ends').textContent = ends[kind];
+      bar.textContent = out('now').textContent;
+      table.querySelectorAll('tbody tr').forEach((tr, i) => {
+        const from = tr.children[1] as HTMLElement;
+        from.textContent = (kind === 'company' ? from.dataset.company : from.dataset.person) ?? '';
+        (tr.querySelector('[data-col="monthly"]') as HTMLElement).textContent = money(rows[i].monthly);
+        (tr.querySelector('[data-col="annual"]') as HTMLElement).textContent = money(rows[i].annual);
+        (tr.querySelector('[data-col="cumulative"]') as HTMLElement).textContent = money(rows[i].cumulative);
+      });
+    };
+    form.addEventListener('input', run);
+    form.addEventListener('change', run);
+    form.querySelectorAll<HTMLButtonElement>('[data-set]').forEach((b) => b.addEventListener('click', () => { base.value = b.dataset.set ?? ''; run(); }));
+    run();
+  }
+</script>

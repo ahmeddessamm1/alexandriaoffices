@@ -48,3 +48,19 @@ export function employerCost(gross: number, year: PayrollYear, insurable?: numbe
   const raise = year >= 2027 ? Math.max(RAISE.floor, insWage * RAISE.rate) : insWage * RAISE.rate;
   return { insWage, employerSI, employeeSI, monthly, annual: monthly * 12, belowMin: gross > 0 && gross < p.minWage, minWage: p.minWage, raise };
 }
+
+/** Old-rent non-residential leases: rent raised to 5x the legal rent, then +15% a year, for five years.
+ *  Companies and other legal persons: Law 10/2022 (from March 2022, leases end March 2027).
+ *  Individuals (natural persons): Law 164/2025 (from the first rent due after 4 August 2025, leases end August 2030). */
+export const OLD_RENT = { multiplier: 5, step: 0.15, years: 5 };
+export function oldRentSchedule(base: number) {
+  const rows: { year: number; factor: number; monthly: number; annual: number; cumulative: number }[] = [];
+  let cumulative = 0;
+  for (let i = 0; i < OLD_RENT.years; i++) {
+    const factor = OLD_RENT.multiplier * (1 + OLD_RENT.step) ** i;
+    const monthly = base * factor;
+    cumulative += monthly * 12;
+    rows.push({ year: i + 1, factor, monthly, annual: monthly * 12, cumulative });
+  }
+  return rows;
+}

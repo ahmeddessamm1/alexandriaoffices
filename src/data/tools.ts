@@ -10,4 +10,9 @@ export const TOOLS = [
     en: { name: 'Small business tax calculator', desc: 'Income tax under the simplified regime (Law 6/2025): 0.4% to 1.5% of annual turnover up to EGP 20 million, with bracket-edge warnings.' },
     ar: { name: 'حاسبة ضريبة المشروعات الصغيرة', desc: 'ضريبة الدخل في النظام المبسط (قانون 6 لسنة 2025): من 0.4% لـ1.5% من رقم الأعمال السنوي لحد 20 مليون جنيه، مع تنبيه عند حدود الشرائح.' },
   },
+  {
+    slug: 'old-rent-calculator',
+    en: { name: 'Old-rent office and shop calculator', desc: 'Your rent year by year under the 2022 and 2025 old-rent laws: five times the legal rent, then 15% a year, until the lease ends.' },
+    ar: { name: 'حاسبة الإيجار القديم للمحلات والمكاتب', desc: 'إيجارك سنة بسنة بقانوني 2022 و2025: خمس أضعاف الإيجار القانوني، وبعدين 15% كل سنة، لحد ما العقد يخلص.' },
+  },
 ];
