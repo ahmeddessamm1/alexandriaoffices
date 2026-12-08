@@ -16,18 +16,27 @@ const list = [...DISTRICTS].sort((a, b) => a.order - b.order);
 const jsonLd = { '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, itemListElement: list.map((d, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/${lang}/districts/${d.slug}/`, name: d[lang].name })) };
 ---
 <Base lang={lang} title={c.title} description={c.desc} alternates={{ en: '/en/districts/', ar: '/ar/districts/' }} jsonLd={jsonLd}>
-  <section class="section">
+  <section class="page-head">
     <div class="container">
       <h1>{c.h1}</h1>
-      <p class="article-desc">{c.lead}</p>
-      <div class="grid" style="margin-top:2rem;">
-        {list.map((d) => (
-          <article class="card">
-            <span class="tag">{s.nav.districts}</span>
-            <h3><a href={`/${lang}/districts/${d.slug}/`}>{d[lang].name}</a></h3>
-            <p>{d[lang].summary}</p>
-          </article>
-        ))}
+      <p class="lead">{c.lead}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="table-scroll">
+        <table class="register">
+          <thead><tr><th scope="col">{lang === 'ar' ? 'المنطقة' : 'District'}</th><th scope="col">{lang === 'ar' ? 'عنها' : 'Profile'}</th><th scope="col">{lang === 'ar' ? 'أنواع المكاتب' : 'Office types'}</th></tr></thead>
+          <tbody>
+            {list.map((d) => (
+              <tr>
+                <td><a href={`/${lang}/districts/${d.slug}/`}>{d[lang].name}</a></td>
+                <td data-l={lang === 'ar' ? 'عنها' : 'Profile'}>{d[lang].summary}</td>
+                <td data-l={lang === 'ar' ? 'أنواع المكاتب' : 'Office types'}>{d[lang].officeTypes}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   </section>

@@ -1,9 +1,18 @@
 ---
-// Mark: a stepped tower (nod to the Pharos of Alexandria) with a brass light — "a landmark address".
+// Mark: the Pharos of Alexandria in three tiers on its ground line, with the light and its beams.
+// The tower takes the text colour (currentColor), so it works on light pages, dark mode and the black footer.
 ---
-<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-  <rect width="64" height="64" rx="14" fill="var(--brand)" />
-  <circle cx="32" cy="15" r="5" fill="var(--accent)" />
-  <path d="M27 22h10v8H27zM24 32h16v10H24zM20 44h24v10H20z" fill="#fff" />
-  <path d="M30 35h4v4h-4zM30 47h4v4h-4zM24 47h3v4h-3zM37 47h3v4h-3z" fill="var(--brand)" />
+<svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <g fill="currentColor">
+    <path d="M21.5 57 23 35h18l1.5 22Z" />
+    <rect x="21" y="32.5" width="22" height="2.5" />
+    <path d="M25.5 32.5 26.4 20h11.2l.9 12.5Z" />
+    <rect x="25.2" y="18" width="13.6" height="2" />
+    <rect x="28.6" y="12" width="6.8" height="6" />
+    <rect x="10" y="57" width="44" height="2" />
+  </g>
+  <g fill="var(--blue)">
+    <circle cx="32" cy="8.4" r="3" />
+    <path d="M36.5 7.6 56 3.5v9.8L36.5 9.2ZM27.5 7.6 8 3.5v9.8l19.5-4.1Z" opacity=".8" />
+  </g>
 </svg>

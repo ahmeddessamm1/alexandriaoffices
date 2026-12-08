@@ -13,12 +13,16 @@ const desc = en
   : 'إحنا مين، وإزاي بنبحث ونراجع أدلتنا عن المكاتب وتأسيس الشركات في إسكندرية.';
 ---
 <Base lang={lang} title={title} description={desc} alternates={{ en: '/en/about/', ar: '/ar/about/' }}>
+  <section class="page-head">
+    <div class="container">
+      <h1>{title}</h1>
+      <p class="lead">{en ? `Alexandria Offices is a fact-checked guide for anyone setting up a workplace in Alexandria, Egypt — founders registering a company, growing businesses looking for space, foreign companies entering the market and professionals opening a practice.` : `مكاتب إسكندرية دليل متراجع لأي حد بيجهّز مكان شغل في إسكندرية — أصحاب شركات بيسجلوا شركتهم، بيزنس بيكبر ومحتاج مساحة، شركات أجنبية داخلة السوق، ومهنيين بيفتحوا مكتب أو عيادة.`}</p>
+    </div>
+  </section>
   <section class="section">
     <div class="container prose">
-      <h1>{title}</h1>
       {en ? (
         <>
-          <p class="article-desc">Alexandria Offices is a fact-checked guide for anyone setting up a workplace in Alexandria, Egypt — founders registering a company, growing businesses looking for space, foreign companies entering the market and professionals opening a practice.</p>
           <h2 id="disclosure">About this project</h2>
           <p>Alexandria Offices is a personal side project. We are not a broker or a law firm, there is no advertising, and no business pays to be featured. Our guides explain how offices, leases and company setup work rather than recommending providers. If we ever mention a business connected to the site's creator, it will be clearly labeled.</p>
           <h2 id="editorial">How we check facts</h2>
@@ -35,7 +39,6 @@ const desc = en
         </>
       ) : (
         <>
-          <p class="article-desc">مكاتب إسكندرية دليل متراجع لأي حد بيجهّز مكان شغل في إسكندرية — أصحاب شركات بيسجلوا شركتهم، بيزنس بيكبر ومحتاج مساحة، شركات أجنبية داخلة السوق، ومهنيين بيفتحوا مكتب أو عيادة.</p>
           <h2 id="disclosure">عن المشروع</h2>
           <p>مكاتب إسكندرية مشروع شخصي جانبي. إحنا مش سماسرة ولا مكتب محاماة، ومفيش إعلانات، ومفيش بيزنس بيدفع عشان يتعرض. أدلتنا بتشرح المكاتب والإيجار وتأسيس الشركات بتشتغل إزاي بدل ما ترشّح شركات بعينها. ولو في يوم ذكرنا بيزنس ليه علاقة بصاحب الموقع، هيكون مكتوب عليه بوضوح.</p>
           <h2 id="editorial">إزاي بنراجع المعلومات</h2>

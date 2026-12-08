@@ -34,7 +34,8 @@ const jsonLd = [
 ];
 ---
 <Base lang={lang} title={L.title} description={d.summary} alternates={{ en: `/en/districts/${district.slug}/`, ar: `/ar/districts/${district.slug}/` }} jsonLd={jsonLd} ogType="article" image={og?.src} imageAlt={photoKey ? PHOTOS[photoKey].alt[lang] : undefined}>
-  <div class="container" style="padding-block:2.5rem 1rem;">
+  <section class="page-head">
+  <div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol>
         <li><a href={`/${lang}/`}>{s.breadcrumbHome}</a></li>
@@ -43,31 +44,32 @@ const jsonLd = [
       </ol>
     </nav>
     <h1>{L.title}</h1>
-    <p class="article-desc">{d.intro}</p>
-    {photoKey && <div style="max-width:960px; margin-top:1.5rem;"><Photo photo={photoKey} lang={lang} eager /></div>}
+    <p class="lead">{d.intro}</p>
   </div>
-  <div class="container" style="padding-bottom:2rem;"><div class="prose">
+  </section>
+  <div class="container" style="padding-block:2.5rem 2rem;"><div class="prose">
+    {photoKey && <Photo photo={photoKey} lang={lang} eager />}
     <h2>{L.profile}</h2>
     <p>{d.profile}</p>
-    <div class="grid" style="margin:1.5rem 0;">
-      <div class="card"><h3>{L.bestFor}</h3><ul style="margin:0; padding-inline-start:1.2rem;">{d.bestFor.map((x) => <li>{x}</li>)}</ul></div>
-      <div class="card"><h3>{L.considerations}</h3><ul style="margin:0; padding-inline-start:1.2rem;">{d.considerations.map((x) => <li>{x}</li>)}</ul></div>
+    <div class="grid" style="margin:1.5rem 0 2rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));">
+      <div class="notice"><h3>{L.bestFor}</h3><ul>{d.bestFor.map((x) => <li>{x}</li>)}</ul></div>
+      <div class="notice"><h3>{L.considerations}</h3><ul>{d.considerations.map((x) => <li>{x}</li>)}</ul></div>
     </div>
     <h2>{L.types}</h2>
     <p>{d.officeTypes}</p>
     <h2>{L.access}</h2>
     <p>{d.access}</p>
     <blockquote><p><strong>{L.tip}:</strong> {d.tip}</p></blockquote>
-    <p style="color:var(--ink-soft); font-size:.9rem;">{L.disclaimer}</p>
+    <p style="color:var(--muted); font-size:.9375rem;">{L.disclaimer}</p>
   </div></div>
   <section class="section" style="padding-top:1rem;">
     <div class="container">
-      <h2 style="margin-top:0;">{L.guides}</h2>
+      <h2 style="margin-bottom:1.25rem;">{L.guides}</h2>
       <div class="grid">{guides.map((g) => <GuideCard guide={g} />)}</div>
-      <h2>{L.other}</h2>
-      <div style="display:flex; flex-wrap:wrap; gap:.5rem;">
-        {others.map((o) => <a class="btn btn-ghost" style="padding:.5rem 1rem; font-weight:500;" href={`/${lang}/districts/${o.slug}/`}>{o[lang].name}</a>)}
-      </div>
+      <h2 style="margin:2.5rem 0 1rem;">{L.other}</h2>
+      <ul class="pill-links">
+        {others.map((o) => <li><a href={`/${lang}/districts/${o.slug}/`}>{o[lang].name}</a></li>)}
+      </ul>
     </div>
   </section>
 </Base>

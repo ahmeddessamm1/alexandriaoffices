@@ -27,13 +27,14 @@ const switchHref = alternates[otherLang] ?? `/${otherLang}/`;
 const fullTitle = title.includes(s.siteName) ? title : `${title} | ${s.siteName}`;
 const path = Astro.url.pathname;
 const navItems = [
-  { href: `/${lang}/`, label: s.nav.home },
   { href: `/${lang}/guides/`, label: s.nav.guides },
   { href: `/${lang}/districts/`, label: s.nav.districts },
   { href: `/${lang}/glossary/`, label: s.nav.glossary },
-  { href: `/${lang}/contact/`, label: s.nav.contact },
   { href: `/${lang}/about/`, label: s.nav.about },
+  { href: `/${lang}/contact/`, label: s.nav.contact },
 ];
+const isCurrent = (href: string) => path === href || path.startsWith(href);
+const menuLabel = lang === 'ar' ? 'القائمة' : 'Menu';
 const org = { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${SITE.url}/#org`, name: s.siteName, url: SITE.url, logo: `${SITE.url}/icon-512.png`, ...(SITE.SOCIAL_PROFILES.length ? { sameAs: SITE.SOCIAL_PROFILES } : {}) };
 const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
 ---
@@ -58,7 +59,7 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
     <link rel="alternate" type="application/rss+xml" title={s.siteName} href={`/${lang}/rss.xml`} />
     {SITE.GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={SITE.GOOGLE_SITE_VERIFICATION} />}
     {SITE.BING_SITE_VERIFICATION && <meta name="msvalidate.01" content={SITE.BING_SITE_VERIFICATION} />}
-    <meta name="theme-color" content="#16264a" />
+    <meta name="theme-color" content="#1f4f8f" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -86,14 +87,18 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
   <body>
     <a class="skip-link" href="#main">{lang === 'ar' ? 'انتقل للمحتوى' : 'Skip to content'}</a>
     <header class="site-header">
-      <div class="container">
+      <div class="container bar">
         <a class="brand" href={`/${lang}/`}><Logo /><span>{s.siteName}</span></a>
-        <nav class="nav" aria-label={lang === 'ar' ? 'القائمة الرئيسية' : 'Main'}>
-          {navItems.map((n) => (
-            <a href={n.href} aria-current={path === n.href || (n.href !== `/${lang}/` && path.startsWith(n.href)) ? 'page' : undefined}>{n.label}</a>
-          ))}
-          <a class="lang-switch" href={switchHref} hreflang={otherLang} lang={otherLang}>{s.switchLang}</a>
+        <nav class="nav-main" aria-label={lang === 'ar' ? 'القائمة الرئيسية' : 'Main'}>
+          {navItems.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
         </nav>
+        <a class="lang-switch" href={switchHref} hreflang={otherLang} lang={otherLang}>{s.switchLang}</a>
+        <details class="menu">
+          <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>{menuLabel}</summary>
+          <nav class="menu-panel" aria-label={menuLabel}>
+            {navItems.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+          </nav>
+        </details>
       </div>
     </header>
     <main id="main">
@@ -107,12 +112,11 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
             <p>{s.footerAbout}</p>
           </div>
           <div>
-            <h2>{s.nav.guides}</h2>
+            <h2>{lang === 'ar' ? 'استكشف' : 'Explore'}</h2>
             <ul>
               <li><a href={`/${lang}/guides/`}>{s.allGuides}</a></li>
               <li><a href={`/${lang}/districts/`}>{s.nav.districts}</a></li>
               <li><a href={`/${lang}/glossary/`}>{s.nav.glossary}</a></li>
-              <li><a href={`/${lang}/contact/`}>{s.nav.contact}</a></li>
             </ul>
           </div>
           <div>
@@ -120,11 +124,12 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
             <ul>
               <li><a href={`/${lang}/about/`}>{s.nav.about}</a></li>
               <li><a href={`/${lang}/about/#editorial`}>{s.editorial}</a></li>
+              <li><a href={`/${lang}/contact/`}>{s.nav.contact}</a></li>
               <li><a href={switchHref} hreflang={otherLang} lang={otherLang}>{s.switchLang}</a></li>
             </ul>
           </div>
         </div>
-        <div class="footer-bottom">© {new Date().getFullYear()} {SITE.domain} — {s.rights}</div>
+        <div class="footer-bottom">© {new Date().getFullYear()} {SITE.domain}. {s.rights}</div>
       </div>
     </footer>
   </body>

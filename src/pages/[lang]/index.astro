@@ -1,9 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import GuideCard from '../../components/GuideCard.astro';
-import { getGuides } from '../../lib/guides';
+import Pharos from '../../components/Pharos.astro';
+import { getGuides, guideUrl, readingLabel } from '../../lib/guides';
+import { byStage, SHAPES } from '../../lib/stages';
 import { DISTRICTS } from '../../data/districts';
-import Photo from '../../components/Photo.astro';
 import { SITE, LANGS, type Lang } from '../../site.config';
 import { t } from '../../i18n/ui';
 
@@ -12,132 +12,118 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Lang;
+const ar = lang === 'ar';
 const s = t(lang);
 const guides = await getGuides(lang);
-const byKey = (k: string) => guides.find((g) => g.data.key === k);
-const href = (k: string) => {
-  const g = byKey(k);
-  return g ? `/${lang}/guides/${g.data.urlSlug}/` : `/${lang}/guides/`;
-};
+const stages = byStage(guides, lang);
+const sourcesCited = guides.reduce((n, g) => n + g.data.sources.length, 0);
+const districts = [...DISTRICTS].sort((a, b) => a.order - b.order);
 
-const copy = {
-  en: {
-    title: 'Office Space & Company Setup in Alexandria, Egypt',
-    desc: 'The fact-checked, bilingual guide to finding an office and setting up a business in Alexandria, Egypt — serviced, private and virtual offices, leases and company registration.',
-    eyebrow: 'Fact-checked · Sourced · Bilingual',
-    h1: 'Set up your office in Alexandria',
-    lead: 'From registering your company to choosing between a serviced office, a virtual address or a traditional lease — clear, sourced guidance for businesses.',
-    cta1: 'Start with the guides',
-    cta2: 'Contact us',
-    pathsTitle: 'What do you need?',
-    paths: [
-      { k: 'register', t: 'Register a company', d: 'The steps, documents and authorities involved in setting up a company in Egypt.' },
-      { k: 'compare', t: 'Choose an office type', d: 'Coworking, serviced office or traditional lease — costs, flexibility and fit.' },
-      { k: 'virtual', t: 'Get a virtual office', d: 'What a virtual office is, and what to check before using one for registration.' },
-      { k: 'lease', t: 'Sign a lease safely', d: 'How office leases work in Egypt, the 2025 rent reforms and clauses to watch.' },
-    ],
-    guidesTitle: 'Guides',
-    guidesSub: 'Practical, sourced guides for founders, SMEs, foreign companies and professionals.',
-    areasTitle: 'Business districts',
-    trustTitle: 'Every fact, sourced',
-    trustText: 'Legal and financial information is checked against official sources, established law firms and news outlets — with the date we last checked it. Laws change: always confirm with the relevant authority or a licensed professional.',
-  },
-  ar: {
-    title: 'مكاتب إدارية ومكاتب مجهزة وتأسيس شركات في إسكندرية',
-    desc: 'الدليل المتراجع لإنك تلاقي مكتب وتأسس شركتك في إسكندرية — مكاتب مجهزة وخاصة وافتراضية، عقود إيجار، وتسجيل شركات.',
-    eyebrow: 'متراجع · بمصادر · عربي وإنجليزي',
-    h1: 'جهّز مكتبك في إسكندرية',
-    lead: 'من تسجيل شركتك لحد ما تختار بين مكتب مجهز أو عنوان افتراضي أو إيجار عادي — إرشادات واضحة وبمصادر للشركات.',
-    cta1: 'ابدأ بالأدلة',
-    cta2: 'تواصل معانا',
-    pathsTitle: 'محتاج إيه؟',
-    paths: [
-      { k: 'register', t: 'تسجيل شركة', d: 'الخطوات والأوراق والجهات المسؤولة عن تأسيس شركة في مصر.' },
-      { k: 'compare', t: 'تختار نوع المكتب', d: 'كووركينج، مكتب مجهز ولا إيجار عادي — التكلفة والمرونة واللي يناسبك.' },
-      { k: 'virtual', t: 'مكتب افتراضي', d: 'يعني إيه مكتب افتراضي، وتتأكد من إيه قبل ما تستخدمه في التسجيل.' },
-      { k: 'lease', t: 'تمضي عقد إيجار بأمان', d: 'عقود إيجار المكاتب في مصر، تعديلات قانون الإيجار ٢٠٢٥، والبنود اللي تاخد بالك منها.' },
-    ],
-    guidesTitle: 'الأدلة',
-    guidesSub: 'أدلة عملية بمصادر لأصحاب الشركات الناشئة والصغيرة والشركات الأجنبية والمهنيين.',
-    areasTitle: 'مناطق البيزنس',
-    trustTitle: 'كل معلومة بمصدرها',
-    trustText: 'المعلومات القانونية والمالية متراجعة على مصادر رسمية ومكاتب محاماة ومواقع أخبار معروفة — ومكتوب عليها تاريخ آخر مراجعة. القوانين بتتغير: اتأكد دايماً من الجهة المختصة أو من متخصص مرخّص.',
-  },
-}[lang];
-
-const areas = [...DISTRICTS].sort((a, b) => a.order - b.order);
-
-const icons = [
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 20V10"/></svg>',
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H4zM2 20h20"/><path d="m9 10 2 2 4-4"/></svg>',
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 4.5 3.4 7.7 8 8 4.6-.3 8-3.5 8-8V7z"/><path d="m9 12 2 2 4-4"/></svg>',
-];
+const copy = ar
+  ? {
+      title: 'مكاتب إدارية ومكاتب مجهزة وتأسيس شركات في إسكندرية',
+      desc: 'الدليل المتراجع لإنك تلاقي مكتب وتأسس شركتك في إسكندرية — مكاتب مجهزة وخاصة وافتراضية، عقود إيجار، وتسجيل شركات.',
+      h1: 'جهّز مكتبك في إسكندرية',
+      lead: 'سجّل الشركة، اختار المكان وامضي العقد، وبعدين شغّلها: إرشادات خطوة بخطوة بمصادر لأصحاب الشركات الناشئة والصغيرة والشركات الأجنبية.',
+      cta1: 'ابدأ من المرحلة الأولى', cta2: 'مناطق البيزنس',
+      fGuides: 'دليل', fSources: 'مصدر مذكور', fDistricts: 'مناطق',
+      caption: 'فنار إسكندرية كان مبني على 3 أدوار: مربع، وتُماني الأضلاع، ومدوّر، وكلهم مايلين لجوّه شوية، ويُقال إن ارتفاعه كان أكتر من 110 متر.', capSrc: 'المصدر: بريتانيكا',
+      pathTitle: 'طريق التأسيس', pathSub: 'تلات مراحل، بالترتيب اللي أغلب الشركات بتمشي بيه.',
+      distTitle: 'مناطق البيزنس في إسكندرية', distSub: 'كل منطقة وطابعها وأنواع المكاتب اللي فيها.', colDistrict: 'المنطقة', colBest: 'تنفع لـ', colTypes: 'أنواع المكاتب', allDistricts: 'كل المناطق',
+      trustTitle: 'كل معلومة بمصدرها', trustText: 'المعلومات القانونية والمالية متراجعة على مصادر رسمية ومكاتب محاماة ومواقع أخبار معروفة، ومكتوب عليها تاريخ آخر مراجعة. القوانين بتتغير: اتأكد دايماً من الجهة المختصة أو من متخصص مرخّص.', trustCta: 'إزاي بنراجع المعلومات',
+    }
+  : {
+      title: 'Office Space & Company Setup in Alexandria, Egypt',
+      desc: 'The fact-checked, bilingual guide to finding an office and setting up a business in Alexandria, Egypt — serviced, private and virtual offices, leases and company registration.',
+      h1: 'Set up your office in Alexandria',
+      lead: 'Register the company, choose and lease the right space, then run it: sourced, step-by-step guidance for founders, SMEs and foreign companies.',
+      cta1: 'Start with stage 1', cta2: 'Business districts',
+      fGuides: 'guides', fSources: 'sources cited', fDistricts: 'districts',
+      caption: 'The Pharos of Alexandria rose in three tiers, square, octagonal and round, each sloping slightly inward, and is said to have stood more than 110 m high.', capSrc: 'Source: Britannica',
+      pathTitle: 'The setup path', pathSub: 'Three stages, in the order most businesses go through them.',
+      distTitle: 'Business districts in Alexandria', distSub: 'What each district is like and the kinds of office you will find there.', colDistrict: 'District', colBest: 'Best for', colTypes: 'Office types', allDistricts: 'All districts',
+      trustTitle: 'Every fact, sourced', trustText: 'Legal and financial information is checked against official sources, established law firms and news outlets, with the date we last checked it. Laws change: always confirm with the relevant authority or a licensed professional.', trustCta: 'How we check facts',
+    };
 
 const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: s.siteName, url: `${SITE.url}/${lang}/`, inLanguage: lang, description: copy.desc };
 ---
 <Base lang={lang} title={copy.title} description={copy.desc} alternates={{ en: '/en/', ar: '/ar/' }} jsonLd={jsonLd}>
   <section class="hero">
-    <svg class="hero-waves" viewBox="0 0 600 420" aria-hidden="true">
-      <circle cx="420" cy="80" r="26" fill="var(--accent)" />
-      <path d="M392 120h56v50h-56zM376 178h88v70h-88zM356 256h128v110H356z" fill="var(--brand)" />
-      <path d="M180 260h60v106h-60zM250 210h70v156h-70zM500 230h70v136h-70z" fill="var(--brand)" opacity=".22" />
-      <path d="M40 366h560" stroke="var(--brand)" stroke-width="6" stroke-linecap="round" opacity=".5" />
-      {[0, 1, 2].map((i) => <path d={`M60 ${390 + i * 14}c40 0 40-10 80-10s40 10 80 10 40-10 80-10 40 10 80 10 40-10 80-10 40 10 80 10`} fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity={0.7 - i * 0.2} />)}
-    </svg>
-    <div class="container" style="position:relative;">
-      <span class="eyebrow">{copy.eyebrow}</span>
-      <h1 style="max-width:16ch;">{copy.h1}</h1>
-      <p class="lead">{copy.lead}</p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href={`/${lang}/guides/`}>{copy.cta1}</a>
-        <a class="btn btn-ghost" href={`/${lang}/contact/`}>{copy.cta2}</a>
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <div>
+          <h1>{copy.h1}</h1>
+          <p class="lead">{copy.lead}</p>
+          <div class="btn-row" style="margin-top:1.75rem;">
+            <a class="btn btn-primary" href={`#${stages[0].id}`}>{copy.cta1}</a>
+            <a class="btn btn-ghost" href={`/${lang}/districts/`}>{copy.cta2}</a>
+          </div>
+        </div>
+        <dl class="figures">
+          <div><dt>{copy.fGuides}</dt><dd>{guides.length}</dd></div>
+          <div><dt>{copy.fSources}</dt><dd>{sourcesCited}</dd></div>
+          <div><dt>{copy.fDistricts}</dt><dd>{districts.length}</dd></div>
+        </dl>
       </div>
+      <figure class="hero-fig">
+        <Pharos lang={lang} stages={stages.slice(0, 3).map((st) => ({ id: st.id, no: st.no, name: st.short }))} />
+        <figcaption>{copy.caption} <a href="https://www.britannica.com/topic/Pharos-of-Alexandria" rel="noopener" target="_blank">{copy.capSrc}</a></figcaption>
+      </figure>
     </div>
   </section>
 
-  <div class="container photo-band"><Photo photo="corniche" lang={lang} class="photo-wide" /></div>
-
-  <section class="section feature-band">
-    <div class="container">
-      <h2 style="margin-top:0;">{copy.pathsTitle}</h2>
-      <div class="grid">
-        {copy.paths.map((p, i) => (
-          <article class="card">
-            <div class="feature"><div class="icon" set:html={icons[i]} /></div>
-            <h3><a href={href(p.k)}>{p.t}</a></h3>
-            <p>{p.d}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
+  <section class="section" aria-labelledby="path-h">
     <div class="container">
       <div class="section-head">
-        <div><h2>{copy.guidesTitle}</h2><p>{copy.guidesSub}</p></div>
-        <a href={`/${lang}/guides/`}>{s.allGuides} →</a>
+        <div><h2 id="path-h">{copy.pathTitle}</h2><p>{copy.pathSub}</p></div>
+        <a class="more-link" href={`/${lang}/guides/`}>{s.allGuides}</a>
       </div>
-      <div class="grid">{guides.map((g) => <GuideCard guide={g} />)}</div>
+      {stages.map((st) => (
+        <div class="stage" id={st.id}>
+          <div class="stage-head">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" set:html={SHAPES[st.shape]} />
+            {st.no && <span class="stage-no">{st.no}</span>}
+            <h3>{st.title}</h3>
+            {st.desc && <p>{st.desc}</p>}
+          </div>
+          <ul>
+            {st.items.map((g) => <li><a href={guideUrl(g)}>{g.data.title}<span class="min">{readingLabel(g.body, lang)}</span></a></li>)}
+          </ul>
+        </div>
+      ))}
     </div>
   </section>
 
-  <section class="section" style="padding-top:0;">
+  <section class="section section-tight" aria-labelledby="dist-h">
     <div class="container">
-      <h2 style="margin-top:0;">{copy.areasTitle}</h2>
-      <div style="display:flex; flex-wrap:wrap; gap:.5rem;">
-        {areas.map((a) => <a class="btn btn-ghost" style="padding:.5rem 1rem; font-weight:500;" href={`/${lang}/districts/${a.slug}/`}>{a[lang].name}</a>)}
+      <div class="section-head">
+        <div><h2 id="dist-h">{copy.distTitle}</h2><p>{copy.distSub}</p></div>
+        <a class="more-link" href={`/${lang}/districts/`}>{copy.allDistricts}</a>
+      </div>
+      <div class="table-scroll">
+        <table class="register">
+          <thead><tr><th scope="col">{copy.colDistrict}</th><th scope="col">{copy.colBest}</th><th scope="col">{copy.colTypes}</th></tr></thead>
+          <tbody>
+            {districts.map((d) => (
+              <tr>
+                <td><a href={`/${lang}/districts/${d.slug}/`}>{d[lang].name}</a></td>
+                <td data-l={copy.colBest}>{d[lang].bestFor[0]}</td>
+                <td data-l={copy.colTypes}>{d[lang].officeTypes}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0;">
+  <section class="band">
     <div class="container">
-      <div class="notice">
-        <h2 style="margin:0 0 .4rem; font-size:1.35rem;">{copy.trustTitle}</h2>
-        <p style="color:var(--ink-soft); max-width:75ch;">{copy.trustText} <a href={`/${lang}/about/#editorial`}>{s.editorial}</a></p>
+      <div>
+        <h2>{copy.trustTitle}</h2>
+        <p>{copy.trustText}</p>
       </div>
+      <a class="btn btn-light" href={`/${lang}/about/#editorial`}>{copy.trustCta}</a>
     </div>
   </section>
 </Base>

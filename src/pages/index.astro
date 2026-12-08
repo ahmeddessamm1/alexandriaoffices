@@ -9,12 +9,12 @@ import { SITE } from '../site.config';
   alternates={{ en: '/en/', ar: '/ar/' }}
   jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Alexandria Offices', alternateName: 'مكاتب إسكندرية', url: SITE.url + '/', inLanguage: ['en', 'ar'] }}
 >
-  <section class="hero">
-    <div class="container" style="text-align:center; display:grid; justify-items:center;">
-      <span class="eyebrow">Alexandria, Egypt · إسكندرية</span>
-      <h1>Set up your office in Alexandria<br /><span lang="ar" dir="rtl">جهّز مكتبك في إسكندرية</span></h1>
-      <p class="lead" style="margin-inline:auto;">Choose your language · اختار اللغة</p>
-      <div class="btn-row" style="justify-content:center;">
+  <section class="page-head" style="padding-block:clamp(3rem,8vw,6rem);">
+    <div class="container">
+      <h1>Set up your office in Alexandria</h1>
+      <p class="lead" lang="ar" dir="rtl" style="font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem); font-weight:700; color:var(--ink); margin-top:.5rem;">جهّز مكتبك في إسكندرية</p>
+      <p class="lead">Offices, company setup and business districts, fact-checked in English and Arabic.</p>
+      <div class="btn-row" style="margin-top:2rem;">
         <a class="btn btn-primary" href="/en/" hreflang="en">English</a>
         <a class="btn btn-primary" href="/ar/" hreflang="ar" lang="ar">العربية</a>
       </div>

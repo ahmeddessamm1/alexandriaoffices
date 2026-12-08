@@ -1,0 +1,87 @@
+---
+// Elevation of the Pharos of Alexandria: three tiers (square, octagonal, round) that slope slightly inward,
+// a lantern with the fire, and a measured height line. Each tier is one stage of setting up an office,
+// labelled and linked to that stage on the page. Labels face the text column (left in English, right in Arabic).
+import type { Lang } from '../site.config';
+interface Props { lang: Lang; stages: { id: string; no: string; name: string }[] }
+const { lang, stages } = Astro.props;
+const ar = lang === 'ar';
+
+// Tier geometry in drawing units (viewBox 460 x 542, ground at y = 540, centre x = 230).
+const T1 = { yb: 520, yt: 300, wb: 200, wt: 172 };
+const T2 = { yb: 288, yt: 176, wb: 128, wt: 112 };
+const T3 = { yb: 166, yt: 112, wb: 68, wt: 62 };
+const cx = 230;
+const edge = (t: typeof T1, y: number, side: -1 | 1) => cx + side * (t.wb / 2 - ((t.yb - y) / (t.yb - t.yt)) * ((t.wb - t.wt) / 2));
+const poly = (t: typeof T1) => `${cx - t.wb / 2},${t.yb} ${cx + t.wb / 2},${t.yb} ${cx + t.wt / 2},${t.yt} ${cx - t.wt / 2},${t.yt}`;
+const courses = (t: typeof T1, step: number) => {
+  const out: string[] = [];
+  for (let y = t.yb - step; y > t.yt + 4; y -= step) out.push(`M${edge(t, y, -1).toFixed(1)} ${y}H${edge(t, y, 1).toFixed(1)}`);
+  return out.join('');
+};
+// Octagon in elevation: the two visible side faces are foreshortened (cos 45°), so facet edges sit at 29.3% and 70.7% of the width.
+const facet = (f: number) => `M${(cx - T2.wb / 2 + f * T2.wb).toFixed(1)} ${T2.yb}L${(cx - T2.wt / 2 + f * T2.wt).toFixed(1)} ${T2.yt}`;
+const tiers = [
+  { y: 410, t: T1 },
+  { y: 232, t: T2 },
+  { y: 139, t: T3 },
+];
+// Labels: x of the leader end and label anchor on the text side.
+const side: -1 | 1 = ar ? 1 : -1;
+const leaderEnd = ar ? 344 : 116;
+const dimX = ar ? 84 : 376;
+---
+<svg class="pharos" viewBox="0 0 460 542" role="img" aria-labelledby="pharos-title" direction="ltr">
+  <title id="pharos-title">{ar ? 'رسم واجهة فنار إسكندرية بأدواره التلاتة: كل دور مرحلة من مراحل تجهيز المكتب' : 'Elevation of the Pharos of Alexandria; each of its three tiers is one stage of setting up an office'}</title>
+  <g class="beam">
+    <path d="M222 88 52 60v62l170-28Z" />
+    <path d="M238 88 408 60v62L238 94Z" />
+  </g>
+  <g class="stone">
+    <rect x="120" y="520" width="220" height="20" />
+    <polygon points={poly(T1)} />
+    <rect x="136" y="288" width="188" height="12" />
+    <rect x="139" y="270" width="8" height="18" rx="3" />
+    <rect x="313" y="270" width="8" height="18" rx="3" />
+    <polygon points={poly(T2)} />
+    <rect x="168" y="166" width="124" height="10" />
+    <polygon points={poly(T3)} />
+    <rect x="192" y="104" width="76" height="8" />
+    <path d="M198 78Q230 52 262 78Z" />
+  </g>
+  <g class="fine">
+    <path d={courses(T1, 22)} />
+    <path d={courses(T2, 16)} />
+    <path d={`${facet(0.293)}${facet(0.707)}`} />
+    <path d="M204 164v-50M209 164v-50M251 164v-50M256 164v-50" />
+  </g>
+  <g class="openings">
+    {[338, 392, 446].map((y) => [190, 230, 270].map((x) => <rect x={x - 3.5} y={y} width="7" height="18" rx="1" />))}
+    {[204, 244].map((y) => <rect x="227" y={y} width="6" height="14" rx="1" />)}
+  </g>
+  <g class="stone">
+    {[205, 221, 237, 253].map((x) => <rect x={x - 1.5} y="78" width="3" height="26" />)}
+    <path d="M230 60V44" />
+    <circle cx="230" cy="41" r="3" />
+  </g>
+  <circle class="fire" cx="230" cy="91" r="8" />
+  <path class="ground" d="M10 540H450" />
+
+  <g class="dim">
+    <path d={`M${dimX} 41V540M${dimX - 6} 47l12-12M${dimX - 6} 546l12-12`} />
+    <text x={dimX} y="300" transform={`rotate(-90 ${dimX} 300)`} text-anchor="middle" dominant-baseline="middle">{ar ? 'أكتر من 110 متر' : 'over 110 m'}</text>
+  </g>
+
+  {tiers.map((tier, i) => {
+    const st = stages[i];
+    const x0 = edge(tier.t, tier.y, side);
+    return (
+      <a href={`#${st.id}`} class="tier-link">
+        <path class="leader" d={`M${x0.toFixed(1)} ${tier.y}H${leaderEnd}`} />
+        <circle class="leader-dot" cx={x0.toFixed(1)} cy={tier.y} r="3.5" />
+        <text class="stage-no" x={ar ? leaderEnd + 6 : leaderEnd - 6} y={tier.y - 6} text-anchor={ar ? 'start' : 'end'}>{st.no}</text>
+        <text class="stage-name" x={ar ? leaderEnd + 6 : leaderEnd - 6} y={tier.y + 16} text-anchor={ar ? 'start' : 'end'}>{st.name}</text>
+      </a>
+    );
+  })}
+</svg>
