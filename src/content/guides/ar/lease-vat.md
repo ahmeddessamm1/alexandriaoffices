@@ -29,7 +29,7 @@ sources:
   - title: "Egypt VAT rules on rates, refunds and exemptions revised"
     publisher: BDO
     url: https://www.bdo.global/en-gb/insights/tax/indirect-tax/egypt-vat-rules-on-rates,-refunds-and-exemptions-revised
-  - title: "تعديلات ضريبة القيمة المضافة على العقارات"
+  - title: "تعديلات ضريبة القيمة المضافة"
     publisher: أندرسن مصر
     url: https://eg.andersen.com/%d8%aa%d8%b9%d8%af%d9%8a%d9%84%d8%a7%d8%aa-%d8%b6%d8%b1%d9%8a%d8%a8%d8%a9-%d8%a7%d9%84%d9%82%d9%8a%d9%85%d8%a9-%d8%a7%d9%84%d9%85%d8%b6%d8%a7%d9%81%d8%a9-2/
   - title: "Real estate VAT amendments"
