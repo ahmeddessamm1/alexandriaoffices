@@ -1,6 +1,6 @@
 # alexandriaoffices.com
 
-Independent bilingual (English / Egyptian Arabic) guide to offices, serviced and virtual offices, leases and company setup in Alexandria, Egypt.
+Bilingual (English / Egyptian Arabic) guide to offices, serviced and virtual offices, leases and company setup in Alexandria, Egypt.
 
 - **Stack:** [Astro](https://astro.build) static site → Cloudflare Pages
 - **Content:** `src/content/guides/{en,ar}/*.md` — each guide has an EN and AR version sharing the same `key`
