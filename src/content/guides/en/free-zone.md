@@ -5,7 +5,7 @@ lang: en
 urlSlug: alexandria-public-free-zone-guide
 key: free-zone
 category: Company setup
-updated: 2026-12-08
+updated: 2026-12-09
 order: 13
 sources:
   - title: "Free zones"
@@ -29,6 +29,12 @@ sources:
   - title: "Egypt eyes doubling public free zones to 16 as GAFI targets $140bn exports by 2030"
     publisher: Arabian Business
     url: https://www.arabianbusiness.com/politics-economics/egypt-eyes-doubling-public-free-zones-to-16-as-gafi-targets-140bn-exports-by-2030
+  - title: "Within 6 months: startup administrative offices full operation inside free zones"
+    publisher: GAFI (Invest in Egypt)
+    url: https://www.investinegypt.gov.eg/English/NewsAndEvents/News/Pages/Within-6-Months-Startup-Administrative-Offices-Full-Operation-Inside-Free-Zones.aspx
+  - title: "GAFI to host service-exporting startups in free zones"
+    publisher: Daily News Egypt, 11 May 2025
+    url: https://www.dailynewsegypt.com/2025/05/11/gafi-to-host-service-exporting-startups-in-free-zones/
 ---
 
 Alexandria is Egypt's main Mediterranean port, and its **Public Free Zone in Amreya** is one of the country's established hubs for export-oriented business. If you manufacture, store or trade goods for export, a free zone may offer real advantages. Here's an overview.
@@ -67,6 +73,12 @@ In June 2026 GAFI said the **Alexandria Public Free Zone** hosts **416 projects*
 In August 2025 the government approved **four new public free zones** in **10th of Ramadan, New October, New Borg El Arab and New Alamein**, all export-oriented, with a target of starting operations by the **end of 2026** (WAM, Egypt Today). New Borg El Arab, south-west of Alexandria, is the one closest to the city. Officials have also discussed three more, which would take the total from 9 to 16 public free zones (Arabian Business).
 
 **Status as of December 2026:** in May 2026 GAFI said it was still studying the establishment of new public free zones alongside the existing nine, and we have not found an announcement that any of the four has opened. If you are planning a facility, ask GAFI for the current timeline before you commit.
+
+## Startup offices in free zones
+
+- In May 2025, GAFI said it would, for the first time, host **service-exporting startups** in its free zones, with simplified procedures and customs and tax exemptions (Daily News Egypt).
+- In November 2025, GAFI's chief executive said **administrative offices for startups** in the **Nasr City** Public Free Zone in Cairo would be fully operating within six months, and that GAFI would also allocate space for startups in the **Alexandria Public Free Zone** (GAFI).
+- **Status as of December 2026:** we have not found an announcement that the Alexandria startup space has opened. Ask GAFI before you plan around it.
 
 ## Office or zone — or both?
 

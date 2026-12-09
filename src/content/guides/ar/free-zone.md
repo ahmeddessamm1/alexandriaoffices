@@ -5,7 +5,7 @@ lang: ar
 urlSlug: alexandria-public-free-zone-guide
 key: free-zone
 category: تأسيس الشركات
-updated: 2026-12-08
+updated: 2026-12-09
 order: 13
 sources:
   - title: "المناطق الحرة"
@@ -29,6 +29,12 @@ sources:
   - title: "Egypt eyes doubling public free zones to 16 as GAFI targets $140bn exports by 2030"
     publisher: Arabian Business
     url: https://www.arabianbusiness.com/politics-economics/egypt-eyes-doubling-public-free-zones-to-16-as-gafi-targets-140bn-exports-by-2030
+  - title: "Within 6 months: startup administrative offices full operation inside free zones"
+    publisher: هيئة الاستثمار (Invest in Egypt)
+    url: https://www.investinegypt.gov.eg/English/NewsAndEvents/News/Pages/Within-6-Months-Startup-Administrative-Offices-Full-Operation-Inside-Free-Zones.aspx
+  - title: "GAFI to host service-exporting startups in free zones"
+    publisher: Daily News Egypt، 11 مايو 2025
+    url: https://www.dailynewsegypt.com/2025/05/11/gafi-to-host-service-exporting-startups-in-free-zones/
 ---
 
 إسكندرية الميناء الرئيسي لمصر على البحر المتوسط، و**المنطقة الحرة العامة في العامرية** من أقدم مراكز البيزنس الموجه للتصدير في البلد. لو بتصنّع أو بتخزّن أو بتتاجر في بضاعة للتصدير، المنطقة الحرة ممكن تديك مميزات حقيقية. ده ملخص.
@@ -67,6 +73,12 @@ sources:
 في أغسطس 2025 الحكومة وافقت على **أربع مناطق حرة عامة جديدة** في **العاشر من رمضان وأكتوبر الجديدة وبرج العرب الجديدة والعلمين الجديدة**، كلها موجهة للتصدير، ومستهدف تبدأ تشغيل **آخر 2026** (وام، إيجيبت توداي). برج العرب الجديدة، جنوب غرب إسكندرية، هي الأقرب للمدينة. والمسؤولين اتكلموا كمان عن تلاتة زيادة، وده هيخلي العدد 16 منطقة حرة عامة بدل 9 (Arabian Business).
 
 **الوضع لحد ديسمبر 2026:** في مايو 2026 الهيئة قالت إنها لسه بتدرس إنشاء مناطق حرة عامة جديدة جنب التسعة الموجودين، وملقيناش إعلان إن أي واحدة من الأربعة اشتغلت. لو بتخطط لمنشأة، اسأل الهيئة عن المواعيد الحالية قبل ما تلتزم.
+
+## مكاتب الشركات الناشئة في المناطق الحرة
+
+- في مايو 2025، هيئة الاستثمار قالت إنها لأول مرة هتستضيف **شركات ناشئة بتصدّر خدمات** في المناطق الحرة، بإجراءات أبسط وإعفاءات جمركية وضريبية (Daily News Egypt).
+- وفي نوفمبر 2025، الرئيس التنفيذي للهيئة قال إن **المقار الإدارية للشركات الناشئة** في المنطقة الحرة العامة بـ**مدينة نصر** في القاهرة هتشتغل بالكامل خلال ست شهور، وإن الهيئة هتخصص كمان مساحات للشركات الناشئة في **المنطقة الحرة العامة بالإسكندرية** (الهيئة).
+- **الوضع لحد ديسمبر 2026:** ملقيناش إعلان إن مساحة الشركات الناشئة في إسكندرية اشتغلت. اسأل الهيئة قبل ما تبني خططك عليها.
 
 ## مكتب ولا منطقة — ولا الاتنين؟
 
