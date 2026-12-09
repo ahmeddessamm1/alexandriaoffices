@@ -5,7 +5,7 @@ lang: en
 urlSlug: office-lease-guide-egypt
 key: lease
 category: Leases
-updated: 2026-12-06
+updated: 2026-12-09
 order: 4
 faq:
   - q: "What changed in Egypt's old rent law in 2025?"
@@ -74,6 +74,7 @@ Sources differ on some details — including exact dates and which contracts are
 | **Fit-out** | What changes you can make, and whether you must restore the unit at the end |
 | **Early exit** | Notice period and penalties if you need to leave early |
 | **Subletting** | Allowed? Useful if you might share the space |
+| **Taxes** | Is the rent stated as inclusive or exclusive of taxes? Since July 2026, a standalone office used to manage a business can carry VAT. See [VAT on office rent](/en/guides/vat-on-office-rent-egypt-law-149-2026/). |
 
 ## Practical tips
 

@@ -5,7 +5,7 @@ lang: en
 urlSlug: e-invoicing-and-e-receipts-in-egypt
 key: einvoice
 category: Tax
-updated: 2026-12-06
+updated: 2026-12-09
 order: 9
 sources:
   - title: "Briefing document: e-invoicing and e-reporting in Egypt"
@@ -17,6 +17,9 @@ sources:
   - title: "Egyptian Tax Authority — official portal"
     publisher: Egyptian Tax Authority
     url: https://www.eta.gov.eg/
+  - title: "Egypt: corporate, other taxes"
+    publisher: PwC Worldwide Tax Summaries
+    url: https://taxsummaries.pwc.com/egypt/corporate/other-taxes
 ---
 
 Egypt has moved invoicing online. If your business is registered for VAT, your invoices and receipts are expected to go through the **Egyptian Tax Authority's (ETA) digital systems** — not just a PDF or a paper book. Here is how it works.
@@ -34,7 +37,7 @@ According to VATupdate, the legal basis is the **Unified Tax Procedures Law (Law
 
 ## Who must use it?
 
-In general, **VAT-registered businesses** must issue e-invoices and/or e-receipts. Sources disagree on recent threshold changes for registration — one reports a reduction in 2025–2026 — so **check the current threshold** for your activity.
+In general, **VAT-registered businesses** must issue e-invoices and/or e-receipts. PwC's current tax summary lists mandatory VAT registration once annual taxable turnover exceeds **EGP 500,000**. One 2026 report mentioned a lower threshold, but we found no other source confirming it, so **check the current rule** for your activity.
 
 ## What you need to get set up
 

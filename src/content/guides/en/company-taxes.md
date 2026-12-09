@@ -5,7 +5,7 @@ lang: en
 urlSlug: taxes-for-new-companies-in-egypt
 key: company-tax
 category: Tax
-updated: 2026-12-06
+updated: 2026-12-09
 order: 7
 faq:
   - q: "What is the corporate income tax rate in Egypt?"
@@ -47,7 +47,7 @@ According to EY, **Law No. 6 of 2025** created a turnover-based regime for enter
 
 ## 4. Value Added Tax (VAT)
 
-VAT applies to most goods and services. PwC lists the standard rate as **14%**, with special rates and exemptions for some items. Whether and when you must register depends on your activity and turnover — some activities must register regardless of turnover. Clarify this before you issue your first invoice.
+VAT applies to most goods and services. PwC lists the standard rate as **14%**, with special rates and exemptions for some items. PwC says registration is mandatory once annual taxable turnover exceeds **EGP 500,000**, and some activities must register regardless of turnover. Clarify this before you issue your first invoice. Since July 2026, renting a standalone office used to manage a business can also carry VAT: see [VAT on office rent](/en/guides/vat-on-office-rent-egypt-law-149-2026/).
 
 ## 5. E-invoicing and e-receipts
 
@@ -56,7 +56,7 @@ Egypt runs two connected digital systems:
 - **E-invoicing** for sales to other businesses and to government
 - **E-receipts** for sales to consumers
 
-VAT-registered businesses issue invoices and receipts electronically through the ETA system. Sources report changes to the registration threshold in 2025–2026, so confirm what applies to you. See our [e-invoicing guide](/en/guides/e-invoicing-and-e-receipts-in-egypt/).
+VAT-registered businesses issue invoices and receipts electronically through the ETA system. E-invoicing and e-receipt deadlines have been phased in by category, so confirm what applies to you. See our [e-invoicing guide](/en/guides/e-invoicing-and-e-receipts-in-egypt/).
 
 ## 6. Payroll and social insurance
 
