@@ -46,4 +46,4 @@ Small, low-traffic businesses — a freelance studio, a small consultancy — so
 
 A **serviced office** or **coworking private room** in an office building avoids most of these questions: the operator has already handled the building side. See [office types compared](/en/guides/coworking-vs-serviced-office-vs-traditional-lease/).
 
-Related: [office lease guide](/en/guides/office-lease-guide-egypt/) · [business districts](/en/districts/)
+Related: [office lease guide](/en/guides/office-lease-guide-egypt/) · [using a residential flat as an office](/en/guides/residential-flat-as-office-alexandria/) · [business districts](/en/districts/)

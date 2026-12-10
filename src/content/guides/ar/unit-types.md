@@ -46,4 +46,4 @@ order: 10
 
 **المكتب المجهز** أو **الأوضة الخاصة في كووركينج** في مبنى مكاتب بيوفّر عليك أغلب الأسئلة دي: الشركة المشغّلة خلّصت جزء المبنى. شوف [مقارنة أنواع المكاتب](/ar/guides/coworking-vs-serviced-office-vs-traditional-lease/).
 
-ليها علاقة: [دليل عقود الإيجار](/ar/guides/office-lease-guide-egypt/) · [مناطق البيزنس](/ar/districts/)
+ليها علاقة: [دليل عقود الإيجار](/ar/guides/office-lease-guide-egypt/) · [تحويل شقة سكني لمكتب](/ar/guides/residential-flat-as-office-alexandria/) · [مناطق البيزنس](/ar/districts/)
