@@ -4,7 +4,7 @@ import type { Guide } from './guides';
 import type { Lang } from '../site.config';
 
 export const STAGES = [
-  { id: 'stage-register', shape: 'square', keys: ['register', 'foreign', 'golden-license', 'bank-account', 'cr-renewal', 'trademark', 'branch', 'importers', 'exporters', 'customs'],
+  { id: 'stage-register', shape: 'square', keys: ['register', 'foreign', 'golden-license', 'bank-account', 'cr-renewal', 'trademark', 'branch', 'shop-licence', 'importers', 'exporters', 'customs'],
     en: { no: 'Stage 1', short: 'Register', title: 'Register the company', desc: 'Legal form, commercial register, tax card, bank account and the registrations that follow.' },
     ar: { no: 'المرحلة 1', short: 'التأسيس', title: 'سجّل الشركة', desc: 'الشكل القانوني والسجل التجاري والبطاقة الضريبية وحساب البنك والتسجيلات اللي بعدها.' } },
   { id: 'stage-space', shape: 'octagon', keys: ['compare', 'virtual', 'districts', 'lease', 'lease-vat', 'old-rent', 'unit-types', 'fitout', 'office-utilities', 'electricity-tariff', 'moving', 'free-zone', 'sczone-vs-free-zone', 'industrial-land', 'venues'],
