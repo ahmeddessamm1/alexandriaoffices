@@ -7,7 +7,7 @@ export const STAGES = [
   { id: 'stage-register', shape: 'square', keys: ['register', 'foreign', 'golden-license', 'bank-account', 'cr-renewal', 'trademark', 'branch', 'importers', 'exporters', 'customs'],
     en: { no: 'Stage 1', short: 'Register', title: 'Register the company', desc: 'Legal form, commercial register, tax card, bank account and the registrations that follow.' },
     ar: { no: 'المرحلة 1', short: 'التأسيس', title: 'سجّل الشركة', desc: 'الشكل القانوني والسجل التجاري والبطاقة الضريبية وحساب البنك والتسجيلات اللي بعدها.' } },
-  { id: 'stage-space', shape: 'octagon', keys: ['compare', 'virtual', 'districts', 'lease', 'lease-vat', 'old-rent', 'unit-types', 'fitout', 'office-utilities', 'electricity-tariff', 'moving', 'free-zone', 'venues'],
+  { id: 'stage-space', shape: 'octagon', keys: ['compare', 'virtual', 'districts', 'lease', 'lease-vat', 'old-rent', 'unit-types', 'fitout', 'office-utilities', 'electricity-tariff', 'moving', 'free-zone', 'sczone-vs-free-zone', 'industrial-land', 'venues'],
     en: { no: 'Stage 2', short: 'Space', title: 'Find and fit out the space', desc: 'Choose the office type and district, sign a safe lease, fit it out and connect the utilities.' },
     ar: { no: 'المرحلة 2', short: 'المكان', title: 'لاقي المكان وجهّزه', desc: 'اختار نوع المكتب والمنطقة، امضي عقد آمن، جهّز المكان ووصّل المرافق.' } },
   { id: 'stage-run', shape: 'circle', keys: ['company-tax', 'tax-package-2026', 'einvoice', 'data-protection', 'calendar-2027', 'hiring', 'labour-law', 'min-wage', 'work-permits', 'sme-finance'],
