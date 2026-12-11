@@ -4,7 +4,7 @@ export const SITE = {
   url: 'https://alexandriaoffices.com',
   GA_ID: '',
   // Microsoft Clarity project ID (Settings > Overview in clarity.microsoft.com). Empty = Clarity off.
-  CLARITY_ID: '',
+  CLARITY_ID: 'zrc6qd14de',
   // Contact form access key (e.g. Web3Forms). Empty = page shows email fallback.
   FORM_ACCESS_KEY: '',
   CONTACT_EMAIL: 'hello@alexandriaoffices.com',
